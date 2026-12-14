@@ -1,0 +1,78 @@
+{
+  "theme": "lambda",
+  "themeSha256": "0b6519b9c59e3a048ac2e88d002bbcdb73413fa08476b3167432bb2b90d2d6c6",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "default DIRTY \"*\""
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~/"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "only fg green git branch prefix"
+  }
+}

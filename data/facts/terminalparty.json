@@ -1,0 +1,94 @@
+{
+  "theme": "terminalparty",
+  "themeSha256": "cc08bc30f955248c2ad74862fc497485f732b8e0242afa2e10ca954ad3b71254",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 with %2~ and git_prompt_info"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY red ⚡"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?,green,red) prompt color"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%2~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg green/red %% by status, white %2~, yellow git, red ⚡, fg_bold blue %m"
+  }
+}

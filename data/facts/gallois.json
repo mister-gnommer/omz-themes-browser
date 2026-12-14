@@ -1,0 +1,94 @@
+{
+  "theme": "gallois",
+  "themeSha256": "a9546a0653ec24e49644b94a5b87a04412ee94ef63a2ee263e913672bb193e8f",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "custom_prompt is a single line"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_custom_status uses git_current_branch (VCS_PROMPT)"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ZSH_THEME_GIT_PROMPT_DIRTY turns the branch red (color-only marker)"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "duration only, no wall clock"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?.green.red) $ and pipestatus_parse"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~ in prompt"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "cyan brackets/path, green/red $, green branch, red dirty, bold yellow WIP, elapsed green/yellow/red/magenta; hg_prompt_info unreachable (VCS_PROMPT=git_custom_status)"
+  }
+}

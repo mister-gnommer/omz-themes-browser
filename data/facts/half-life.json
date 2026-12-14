@@ -1,0 +1,114 @@
+{
+  "theme": "half-life",
+  "themeSha256": "449e80846f1367a899e5061039942ef1e8a6b826c522b364de02228d63f7f01b",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %b"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %u%c and untracked ●"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "virtualenv_prompt_info"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 135,
+        "bg": "default"
+      },
+      {
+        "fg": 118,
+        "bg": "default"
+      },
+      {
+        "fg": 81,
+        "bg": "default"
+      },
+      {
+        "fg": 166,
+        "bg": "default"
+      },
+      {
+        "fg": 161,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "256-color branch F{135,118,81,166,161} else F{magenta,green,cyan,yellow,red}; ruby/venv prefix %F{red}"
+  }
+}

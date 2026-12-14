@@ -1,0 +1,126 @@
+{
+  "theme": "linuxonly",
+  "themeSha256": "71a1f062e7b247ed7da6f2ce6c8c4602a0d2c35678c97c8338d0b08d7635b908",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "every PROMPT branch has newline then '> '"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %b"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "unstaged diff switches prompt symbol to ·>; git diff branches"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%? shown in dir_status"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%/"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 215,
+        "bg": "default"
+      },
+      {
+        "fg": 209,
+        "bg": "default"
+      },
+      {
+        "fg": 203,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 137,
+        "bg": "default"
+      },
+      {
+        "fg": 240,
+        "bg": "default"
+      },
+      {
+        "fg": 149,
+        "bg": "default"
+      },
+      {
+        "fg": 126,
+        "bg": "default"
+      },
+      {
+        "fg": 162,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "256-color SGR 38;5;n c1-c9 (c4=33;4 -> 3); TERM=linux 8-color branch; vcs_info %F{1,2,3,5}.; file-level locals are global (theme sourced at top level)"
+  }
+}

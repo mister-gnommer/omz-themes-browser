@@ -1,0 +1,90 @@
+{
+  "theme": "miloshadzic",
+  "themeSha256": "5b4c8527e2a847df6a9deae617b7f86a4f625e12be90497b9684ab20b4992686",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/%M/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ⚡"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %?"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %1~"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%1~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg cyan path/⇒, red |, green git, yellow ⚡"
+  }
+}

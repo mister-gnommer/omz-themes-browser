@@ -1,0 +1,86 @@
+{
+  "theme": "gallifrey",
+  "themeSha256": "6604116ccecc62fafcd24f414b00d453db8defbc25547cfdebf28c171a881ec7",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1=return_code"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY unset so lib default *"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "return_code %(?..%? ↵)"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%2~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg green/red %(!.) host, fg red return code, fg yellow git ‹›"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "theme": "Soliah",
+  "themeSha256": "d4388bd0686fc009f94b62f19a17355662a8e2ff3dbfc9050f361c16a6edb355",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "newline in PROMPT then '$ '"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%M"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "check_git_prompt_info calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY red *; time-since-commit color varies with status"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only time since last commit, no wall-clock"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %?/%(?..)"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "rvm_gemset shows gemset name only, not a version"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg blue user/path, red host/dirty/long-since-commit, white prefix, magenta detached-head, green/yellow/red/cyan commit-age colors"
+  }
+}

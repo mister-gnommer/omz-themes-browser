@@ -1,0 +1,94 @@
+{
+  "theme": "mh",
+  "themeSha256": "b19718ca097c8a1578bc9aa925c44a68de47aaea2beffdce91124c7d8bdefa4c",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='$(git_prompt_info)'"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✱"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%30<...<%~"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "truncated to 30 chars"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 0,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "NCOLOR white/green(root), fg red path, fg_bold gray=0 parens, fg_no_bold yellow branch, fg_bold red dirty"
+  }
+}

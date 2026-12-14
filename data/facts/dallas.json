@@ -1,0 +1,102 @@
+{
+  "theme": "dallas",
+  "themeSha256": "7256b854a4bb62c9df53a184e0d8b091505935ada396da0e28ba6b99aa38338b",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info in LOCA"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "parse_git_dirty with DIRTY ✗✗✗"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%D %T"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or exit-based change"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %c/%1~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg white/yellow time, green %m, cyan %~ and dirty, red %n, blue branch, magenta ruby"
+  }
+}

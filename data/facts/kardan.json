@@ -1,0 +1,78 @@
+{
+  "theme": "kardan",
+  "themeSha256": "07913b1dab343436797d25aaac14da0cc074b5efb0f0086c7a5314dfa4037028",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='%~$(git_prompt_info)$(get_host)'"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "get_host echoes $HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "$(git_prompt_info) in RPROMPT"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✗"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "only fg yellow in DIRTY"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "theme": "blinks",
+  "themeSha256": "6d70e7ce0bd56661e5724e857fcede939c024e588f7449367e6467e79960c1dc",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT has user/path line and prompt-char line (first line is blank)"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='!%!'"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ZSH_THEME_GIT_PROMPT_DIRTY shows *"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": 7
+      },
+      {
+        "fg": 4,
+        "bg": 7
+      },
+      {
+        "fg": 6,
+        "bg": 7
+      },
+      {
+        "fg": 3,
+        "bg": 7
+      },
+      {
+        "fg": 1,
+        "bg": 7
+      },
+      {
+        "fg": "default",
+        "bg": 7
+      }
+    ],
+    "confidence": "high",
+    "evidence": "bkg=default, or white (index 7) when SOLARIZED_THEME=light; fg green/blue/cyan/yellow/red on bkg; %# and prompt char on bkg"
+  }
+}

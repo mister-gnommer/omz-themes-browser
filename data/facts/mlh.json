@@ -1,0 +1,86 @@
+{
+  "theme": "mlh",
+  "themeSha256": "3619cea0ac0b229fa58d5d19d72cbc12e88bf1877118cddf87e11c4fdc23bf01",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_end prints \\n before shell symbol"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT exit_code (default MLH_PRINT_EXIT_CODE=true)"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "DIRTY/CLEAN empty"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%D{%H:%M:%S} when theme option MLH_PRINT_TIME=true"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?..exit %?) in RPROMPT"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %~/%d/$PWD"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%1~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 33,
+        "bg": "default"
+      },
+      {
+        "fg": 220,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg %F{001} user/branch/exit, %F{033} host, %F{220} dir; time color 33 only via MLH_PRINT_TIME option"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "theme": "superjarin",
+  "themeSha256": "d019b1774a6b5957228d1889f87df4c73cf50a66bee55fa21ea7b64b126e6464",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✗ / CLEAN >"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "white brackets/<>, red ruby, bold cyan %~, magenta branch, yellow ✗"
+  }
+}

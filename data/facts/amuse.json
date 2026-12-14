@@ -1,0 +1,86 @@
+{
+  "theme": "amuse",
+  "themeSha256": "b3be5219974699f3eb54d16e7dde324ed9abf23446267594d806b6f1d577c328",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": true,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT is \\n path-line \\n '$ '"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='$(ruby_prompt_info)'"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/%M/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY '!' and UNTRACKED '?'"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%* in PROMPT"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or exit-based change"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %c/%1~"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "virtualenv_prompt_info"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info in RPROMPT"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold green %~, magenta git prefix, red dirty ! and time/ruby, green untracked ? and venv"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "theme": "funky",
+  "themeSha256": "46bb9d9201fb5191ff7f575ca37b96e5caba33138bcd6ff0823c03035553b686",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "╭─ and ╰─ lines"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n@%m"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n@%m"
+    },
+    "git-branch": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no git branch helper"
+    },
+    "git-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no git status/dirty marker"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%? and %(?,:),:()"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %c/%1~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg blue brackets, green/red smiley"
+  }
+}

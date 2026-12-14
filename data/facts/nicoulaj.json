@@ -1,0 +1,86 @@
+{
+  "theme": "nicoulaj",
+  "themeSha256": "666ca32384e8805656234c390ac645033da5d0435f883b92f886d1d83e99f561",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT=vcs_info_msg_1_"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "${SSH_TTY:+[%n@%m]}"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "${SSH_TTY:+[%n@%m]}"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %b"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %u%c"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(0?.success.failure) color"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "nvcsformats %~ outside repos"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %S relative to repo root, %N<..< truncation"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 71,
+        "bg": "default"
+      },
+      {
+        "fg": 124,
+        "bg": "default"
+      },
+      {
+        "fg": 242,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "PROMPT_SUCCESS FG[071], FAILURE FG[124], VCS_INFO FG[242] on default bg"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "theme": "sonicradish",
+  "themeSha256": "ff37216145bdc1eab49a57edea02c0760df3ebe239ae819ada60c159d6861c46",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✘ / CLEAN ✔ and git_prompt_status"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or exit-based change"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %~/%d/$PWD"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 111,
+        "bg": "default"
+      },
+      {
+        "fg": 208,
+        "bg": "default"
+      },
+      {
+        "fg": 103,
+        "bg": "default"
+      },
+      {
+        "fg": 148,
+        "bg": "default"
+      },
+      {
+        "fg": 124,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "FG[111] root icon, FG[208] %m/❯, FG[103] %c and status symbols, FG[148] git info/clean, FG[124] dirty"
+  },
+  "lintWaivers": [
+    {
+      "rule": "colors",
+      "detail": "242",
+      "reason": "PROMPT_VCS_INFO_COLOR is defined but never used"
+    }
+  ]
+}

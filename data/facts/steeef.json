@@ -1,0 +1,118 @@
+{
+  "theme": "steeef",
+  "themeSha256": "1498fd426be8f5eb9f3f81649e501ad2424848fa2a66de1481327dc8c9472936",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT: info line then '$ ' line"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n in PROMPT"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m in PROMPT"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info formats (%b)"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%u%c staged/unstaged ● with check-for-changes, plus untracked ●"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or conditional"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~ in PROMPT"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "virtualenv_info uses VIRTUAL_ENV"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 81,
+        "bg": "default"
+      },
+      {
+        "fg": 166,
+        "bg": "default"
+      },
+      {
+        "fg": 135,
+        "bg": "default"
+      },
+      {
+        "fg": 161,
+        "bg": "default"
+      },
+      {
+        "fg": 118,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "256-color branch (81,166,135,161,118) and 8-color fallback (cyan,yellow,magenta,red,green); venv %F{blue}"
+  }
+}

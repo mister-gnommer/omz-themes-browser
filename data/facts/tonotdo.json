@@ -1,0 +1,98 @@
+{
+  "theme": "tonotdo",
+  "themeSha256": "fdd600fa53707d95ef8b8b55911bdc5b37ac5e0e8a8116fcfdd48010a8bbf859",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='[%*]'"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✗"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%* in RPROMPT"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%3~ trailing 3 segments"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "cyan %n, magenta ➜, green %3~, bold blue ( ), red branch, yellow ✗"
+  }
+}

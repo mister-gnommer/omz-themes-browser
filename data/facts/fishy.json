@@ -1,0 +1,102 @@
+{
+  "theme": "fishy",
+  "themeSha256": "db641b095f05796c7e719f0436689385866f22c5c60fc0d04f10a766f4bf0199",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT appended with return_status and git info"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT git_prompt_status"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?..%?) in RPROMPT"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "_fishy_collapsed_wd abbreviates parent dirs; never the whole path"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_fishy_collapsed_wd abbreviates parent dirs to first letter"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "user_color green/red(root), host_color white/yellow(SSH), return status fg_bold red, git status symbols green/blue/red/magenta/yellow/cyan"
+  }
+}

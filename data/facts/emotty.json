@@ -1,0 +1,94 @@
+{
+  "theme": "emotty",
+  "themeSha256": "0bbada9091af632b547cdc5d6703092879671db373bc5aeeb3fc41504a0bc10b",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": true,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "PROMPT is one line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT shows %S| path and repo name"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "sshuser_on_host %n@%m when SSH_TTY"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "sshuser_on_host %n@%m when SSH_TTY"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info formats %b"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%u%c unstaged/staged glyphs, check-for-changes true"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "failure shown only in window title via emotty_title; last_command_failed is commented out"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %~ or full path"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "nvcsformats '%3~' and %S relative path"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 14,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": 7
+      }
+    ],
+    "confidence": "high",
+    "evidence": "FG[001] red unstaged/root, FG[002] green staged, FG[003] yellow branch/user, FG[014]=14 cyan rprompt, red on %K{white} action; emoji glyph colors not controllable"
+  }
+}

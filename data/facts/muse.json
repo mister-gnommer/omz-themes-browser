@@ -1,0 +1,114 @@
+{
+  "theme": "muse",
+  "themeSha256": "10cb097a0c486f2c2132ec41d6eef7490b911e2a05064c5cf480f5d7a2ae4db3",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/%M/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_status and DIRTY/CLEAN"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?..[%?])"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls virtualenv_prompt_info"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 117,
+        "bg": "default"
+      },
+      {
+        "fg": 12,
+        "bg": "default"
+      },
+      {
+        "fg": 133,
+        "bg": "default"
+      },
+      {
+        "fg": 118,
+        "bg": "default"
+      },
+      {
+        "fg": 82,
+        "bg": "default"
+      },
+      {
+        "fg": 166,
+        "bg": "default"
+      },
+      {
+        "fg": 160,
+        "bg": "default"
+      },
+      {
+        "fg": 220,
+        "bg": "default"
+      },
+      {
+        "fg": 190,
+        "bg": "default"
+      },
+      {
+        "fg": 77,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "FG[117] path, [012]/[133]/[118] git, status symbols [082][166][160][220][190], [077] ᐅ, [160] exit"
+  }
+}

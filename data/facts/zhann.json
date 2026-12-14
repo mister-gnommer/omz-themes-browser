@@ -1,0 +1,98 @@
+{
+  "theme": "zhann",
+  "themeSha256": "5c06ecce41aed1087b1e6c595a33d1b6953d3734ee38828536423626cfc2f680",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %b"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %c%u and untracked ●"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 11,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "blue %c, green vcs/staged, yellow unstaged, red untracked ●, magenta, svn %F{1}/%F{11}"
+  }
+}
