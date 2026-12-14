@@ -1,0 +1,94 @@
+{
+  "theme": "robbyrussell",
+  "themeSha256": "b722bc9912c76619113bbfd76c4fc43984273dbd864ca8704e918e75d4dd9761",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY shows ✗"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?:green:red) arrow"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold green/red arrow, fg cyan %c, fg_bold blue git:(, fg red branch, fg yellow ✗"
+  }
+}

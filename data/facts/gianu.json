@@ -1,0 +1,94 @@
+{
+  "theme": "gianu",
+  "themeSha256": "1eab07e6cf0048ebea6364bb7d0912770de94995abfb450e722aa688cf02d977",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✗"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold white %n, red %m, cyan %c, green branch, yellow dirty ✗"
+  }
+}

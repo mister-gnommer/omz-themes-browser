@@ -1,0 +1,94 @@
+{
+  "theme": "takashiyoshida",
+  "themeSha256": "6df08644fdac95148fec18376a6410c26353410c355919fda7631dae066e26a5",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "newline in PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY \"!\""
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %?"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold white brackets/user, cyan host, yellow dir, magenta branch, green dirty !"
+  }
+}

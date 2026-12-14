@@ -1,0 +1,98 @@
+{
+  "theme": "wedisagree",
+  "themeSha256": "b47c09fe3da784fe5c6974d6bc1635bdf765847102fadaa9165b7592743c0622",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT=${time} git info"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/%M/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info in RPROMPT"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ☂, git_prompt_status, git_prompt_ahead"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%* in RPROMPT"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "time colored by %(?.green.red)"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %~/%d/$PWD"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg magenta %c/unmerged, green time/clean, red time-fail/branch, yellow dirty, cyan untracked, blue ahead"
+  }
+}

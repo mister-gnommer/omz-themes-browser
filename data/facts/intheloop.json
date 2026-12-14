@@ -1,0 +1,102 @@
+{
+  "theme": "intheloop",
+  "themeSha256": "baa4471ea1de6fb374d49f1ac618dc6cb1ae2a256233c1e21a01a6f581b1c1cf",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT newline, info line, ❯ line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT return_status"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info in PROMPT"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ⚡ and git_remote_status ↑↓↕"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT %(?..⏎)"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%10c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 0,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "grey->0 brackets/parens, host_color green/red(SSH), blue %10c, cyan ❯, red branch/return, yellow ⚡, magenta remote arrows"
+  }
+}

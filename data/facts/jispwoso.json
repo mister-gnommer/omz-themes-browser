@@ -1,0 +1,90 @@
+{
+  "theme": "jispwoso",
+  "themeSha256": "883698422043be7176edf48375a09edb3cf90b4063063a8c16697abff908d8f1",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "$'...' PROMPT has newline before ${ret_status}"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY yellow ✗"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ret_status %(?:green ➜:red ➜)"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%/"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg green user@host, blue path/git, red branch, yellow ✗, bold green/red ➜; PROMPT2 typo not recorded (PS2 out of scope)"
+  }
+}

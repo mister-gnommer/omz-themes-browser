@@ -1,0 +1,73 @@
+{
+  "theme": "evan",
+  "themeSha256": "0c8ead0d8b248b8cc1f18e348951fff254079b7b91a79ef0a3a09037b06511d5",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "git-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%2~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [],
+    "confidence": "high",
+    "evidence": "no color escapes (only %B)"
+  }
+}

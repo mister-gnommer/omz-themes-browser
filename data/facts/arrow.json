@@ -1,0 +1,82 @@
+{
+  "theme": "arrow",
+  "themeSha256": "f39f55aa6c1a5850d3e19932d528277b80b2a3e26c640ca45afd81ea06984f01",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT with git_prompt_info"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY *"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %?"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %c"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg NCOLOR yellow (user) or red (root) for PROMPT and RPROMPT"
+  }
+}

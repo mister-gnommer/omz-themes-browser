@@ -1,0 +1,90 @@
+{
+  "theme": "nanotech",
+  "themeSha256": "dd68ba39d703664fe366a52efae4a53947817f20aa9b6b5fb71e370a9aae18d6",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT set"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ' *'"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%D{%L:%M} %D{%p}"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%2c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "green %2c/time, blue brackets, yellow git/AM-PM, red *"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "theme": "awesomepanda",
+  "themeSha256": "35cb3bd46af9f7fc1d9f63609e6848aaf367c1d5fba7587121ef9a1399edac3c",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single-line PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/%M/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY shows ✗ (and library default)"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ret_status %(?:green:red) arrow"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %c"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "svn_prompt_info is not a version"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold green/red arrow, fg cyan %c, fg_bold blue git/svn, fg red branch/svn dirty, fg yellow ✗"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "theme": "darkblood",
+  "themeSha256": "67e54fff93cdb1e267720ed422b147532ff3591a880269760d134f1e83969d95",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "explicit newline in PROMPT"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY set to red glyph"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes (%y is tty name)"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?,,[%?])"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~ on second line"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present in prompt"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg red frame, fg_bold white text/branch"
+  }
+}

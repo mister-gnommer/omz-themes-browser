@@ -1,0 +1,94 @@
+{
+  "theme": "itchy",
+  "themeSha256": "2597e806c6f30c24fc803673b0b9a0b97d2b238fe9331b463992afeaf1f6d2d2",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "info line and smiley line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT ruby/git info"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✗ / CLEAN ✔"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?,☺,☹) smiley"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "green/red smiley, cyan user@host, yellow %~, white git info, red dirty, green clean"
+  }
+}

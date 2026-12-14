@@ -1,0 +1,102 @@
+{
+  "theme": "rkj",
+  "themeSha256": "0afe1480247638efebd7e513480337c969d9b05dc096ec8541cdd9a4b918d1c0",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "┌─ and └─ lines"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no git branch helper"
+    },
+    "git-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no git status/dirty marker"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%D{%Y-%m-%d %I:%M:%S}"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%? shown in second line"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %c/%1~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 0,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "SGR 0;34 blue, 1;32 green, 1;30 black, 0;36 cyan, 1;37 white, 0;33 yellow, 1;35 magenta"
+  }
+}

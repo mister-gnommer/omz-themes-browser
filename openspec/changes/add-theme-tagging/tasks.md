@@ -44,13 +44,13 @@
 
 - [x] 9.1 Run the tagging workflow from design.md (batches of about 20, Sonnet tier), then `stamp`. Verify `validate` and `lint-facts` pass with a record for every theme in the set.
 - [x] 9.2 Review every `low`-confidence fact against the source, correct or confirm it, and spot-check 10 random records in full. Verify by listing any remaining `low` facts, each with a reason it stays `low`.
-- [ ] 9.3 Run `build` and commit `data/themes.json`. Verify `build --check` passes.
+- [x] 9.3 Run `build` and commit `data/themes.json`. Verify `build --check` passes.
 
 ## 10. Publish readiness
 
 - [x] 10.1 Add an MIT `LICENSE` for the project, and a `NOTICE` with Oh My Zsh's MIT text and copyright line ("Copyright (c) 2009-2026 Robby Russell and contributors"), the pinned commit, a statement that theme files are not redistributed, and a statement that facts quote short source fragments as evidence. Verify both files exist.
 - [x] 10.2 Update the README: what the data is, the refresh workflow (fetch → repin → detect-changes → tag → stamp → lint → build → `repin --accept`), a note that palette changes require a rebuild, and attribution linking to `NOTICE`. Verify every documented command runs as written.
-- [ ] 10.3 Add a GitHub Actions workflow with SHA-pinned actions that runs `npm ci`, fetch, typecheck, tests, validate, lint-facts and `build --check`. Verify it passes on a pushed branch, and fails on a throwaway commit that edits a fact without a rebuild.
+- [x] 10.3 Add a GitHub Actions workflow with SHA-pinned actions that runs `npm ci`, fetch, typecheck, tests, validate, lint-facts and `build --check`. Verify it passes on a pushed branch, and fails on a throwaway commit that edits a fact without a rebuild.
 
 ## Workflow follow-up
 

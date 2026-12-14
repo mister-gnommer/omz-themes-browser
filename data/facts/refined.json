@@ -1,0 +1,94 @@
+{
+  "theme": "refined",
+  "themeSha256": "557bcf28a68100a0712baffafa24cbfad188f8cc92e48784e82ac97543b45845",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "info line printed by precmd (print -P) above one-line PROMPT; not part of PROMPT itself"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='%F{8}${SSH_TTY:+%n@%m}%f' is non-empty though renders blank off SSH"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n in RPROMPT when SSH_TTY"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m in RPROMPT when SSH_TTY"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "vcs_info %s:%b in precmd line"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_dirty echoes * when diff HEAD dirty"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "cmd_exec_time is duration only"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?.%F{magenta}.%F{red})❯"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "nvcsformats '%~' outside VCS"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "inside a repo shows repo-name/%S (relative to repo root)"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 8,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "%F{blue} path, %F{8} branch/rprompt, %F{yellow} exec time, magenta/red prompt char; FX[bold] not a color"
+  }
+}

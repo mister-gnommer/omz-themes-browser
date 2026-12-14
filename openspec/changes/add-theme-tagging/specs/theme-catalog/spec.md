@@ -24,6 +24,10 @@ The catalog SHALL be derived from exactly one Oh My Zsh commit recorded in the r
 ### Requirement: Repinning the source
 A repin command SHALL move the recorded commit to a new one. The library-file hashes recorded for the previous commit SHALL stay unchanged until change detection has been run against the new commit and the user explicitly accepts the new hashes.
 
+#### Scenario: Accept requires valid facts
+- **WHEN** a contributor accepts a pending commit while facts records fail validation against its tree
+- **THEN** the repin command refuses and lists the problems, leaving the baseline unchanged
+
 #### Scenario: Repin preserves baseline
 - **WHEN** a contributor repins to a newer commit and runs change detection
 - **THEN** library changes are reported against the previous commit's hashes
@@ -200,7 +204,7 @@ Colors SHALL be normalized from every syntax themes use: `$fg`/`$fg_bold`/`$fg_n
 - **THEN** `nerd-font` is false
 
 ### Requirement: Fact lint
-A lint command SHALL check judged facts against deterministic source patterns and report every contradiction. At minimum: `git_prompt_info` implies `git-branch`; `%n` or `$USER` implies `user`; `%m`/`%M` or `$HOST` implies `host`; `%*`, `%T` or `%t` implies `time`; a used color literal must map to a recorded color.
+A lint command SHALL check judged facts against deterministic source patterns and report every contradiction. At minimum: `git_prompt_info` implies `git-branch`; `%n` or `whoami` implies `user` (`$USER` is not a rule: themes mostly compare it rather than show it); `%m`/`%M` or `$HOST` implies `host`; `%*`, `%T` or `%t` implies `time`; a used color literal must map to a recorded color.
 
 #### Scenario: Contradiction found
 - **WHEN** a theme's source calls `git_prompt_info` and its record says `git-branch` is false
@@ -253,6 +257,10 @@ The build SHALL offer a check mode that exits non-zero when the committed catalo
 #### Scenario: Facts changed without rebuild
 - **WHEN** a facts record changes and the catalog is not rebuilt
 - **THEN** the check mode exits non-zero
+
+#### Scenario: Repin in progress
+- **WHEN** the source record still has a pending commit
+- **THEN** the check mode exits non-zero, because the pending tree was never verified against recorded hashes
 
 ### Requirement: Attribution and license notice
 The repository SHALL credit Oh My Zsh as the source of the theme data, include its MIT license notice for derived content, and state that facts quote short fragments of theme source as evidence.

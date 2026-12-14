@@ -1,0 +1,90 @@
+{
+  "theme": "kennethreitz",
+  "themeSha256": "80ac2fb79944938745a972cad2832a7e13cc18078b87b9381adf56d3e8aa08cb",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "'…' with \\+newline: continuation under prompt_subst, one line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 path + return_code"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %n/$USER"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %m/%M/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY *"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 return_code %(?..%? ↵)"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 %~"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT %c"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT virtualenv_prompt_info"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg green %c, red »/exit/dirty, blue %~ and venv, yellow git; ESC[03m is italic, no color"
+  }
+}

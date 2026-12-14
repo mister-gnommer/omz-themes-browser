@@ -1,0 +1,90 @@
+{
+  "theme": "frontcube",
+  "themeSha256": "49abb2a79b8c98b2a7f52bd451cba4d610f6551feaed38536fc1218b1416e0b4",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "leading newline, path line, prompt line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT git_prompt_info ruby_prompt_info"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "host": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✖ / CLEAN ✔"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 0,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold gray (=0) %~, blue git, green ➞ , red dirty ✖; gray per brief maps to 0"
+  }
+}

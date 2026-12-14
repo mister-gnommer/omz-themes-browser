@@ -1,0 +1,94 @@
+{
+  "theme": "juanghurtado",
+  "themeSha256": "abf25f0bc3f487da3804aa32ea08ce0bfc03ff540cdd9d87e99576ddc28d4126",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT has \\n before > line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT git_current_branch/status"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n@%m"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n@%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_current_branch in RPROMPT"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "parse_git_dirty (*), git_prompt_status, git_prompt_ahead"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or exit-based change"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %c/%1~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "USER_COLOR green bold/red bold root, white, yellow, blue >, bold green RPROMPT, red/yellow/green/white status words"
+  }
+}

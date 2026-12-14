@@ -1,0 +1,86 @@
+{
+  "theme": "maran",
+  "themeSha256": "2e183bc8541710f296c897ac0256ec129aa51de150797a1a9ad17d9e35ca3398",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%M"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "default DIRTY * from lib"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%/"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "cyan %n and git prefix, yellow %M, green %/"
+  }
+}

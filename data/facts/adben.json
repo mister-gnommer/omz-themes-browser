@@ -1,0 +1,90 @@
+{
+  "theme": "adben",
+  "themeSha256": "fd082aabea4b399feaa7f66cec843b421388c392fd77e586c07fbe8b2315db70",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT has header line (fortune) then dir line then arrow line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT set with git/svn info and time"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_context prints %n@%m unless default user"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_context prints %n@%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ZSH_THEME_GIT_PROMPT_DIRTY/CLEAN show ✘/✔"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT %D{%R.%S ...}"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or %(?..)"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~ in PROMPT"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no *_prompt_info version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 0,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "PR_* via fg[name]: grey/red/green/yellow (bright/normal); VCS dirty yellow, clean green, prefix/suffix red; GREEN_END grey/green; no bg"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "theme": "dieter",
+  "themeSha256": "cf3e9a19c80153ef6b969cffde617aa65f3065dba86fd27f137a0531bce55382",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1='${return_code}'"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n in user"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "$HOST/host_repr in host"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "$(git_prompt_info) in PROMPT"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY shows ?"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%* in time"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(?.green.red) time color and %? in RPS1"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%c"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "not present"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "time %(?.green.red); user/pwd blue; host_repr bold green/blue; git yellow/green; return code red"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "theme": "avit",
+  "themeSha256": "8ac0376775b24145cc2e2deba91b73f51aafa54fc9d9c07c285e50c1b3f87257",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT '\\n...\\n▶ ' has info line and symbol line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT = __RPROMPT"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_user_host: %n (or %n@%m over SSH)"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_user_host: %n@%m when SSH_CONNECTION"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_status in RPROMPT; DIRTY ✗/CLEAN ✔"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %h history number and time since last commit, no wall clock"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_return_status %(?..⍉) in RPROMPT"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %3~"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_current_dir uses %3~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PROMPT calls ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 0,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "bold blue dir, bold red status, cyan user, white/red ▶, git green/red, status symbols green/yellow/red/blue/cyan/white, ruby prefix grey=0, neutral time white; _hist_no unused; MODE_INDICATOR yellow"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "theme": "cypher",
+  "themeSha256": "ecca1fa7aec29af7614bf03ebc64b68223b05853f93d3f497da0553b0df9b3da",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "user": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "git-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%(0?. . %?) shows red code"
+    },
+    "path-full": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "path-short": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%3~ trailing 3 segments"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "absent"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg_bold red ::, fg green %3~, fg red %?, fg blue »"
+  }
+}

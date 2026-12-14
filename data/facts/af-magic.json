@@ -1,0 +1,102 @@
+{
+  "theme": "af-magic",
+  "themeSha256": "122092ad03e5032f574454498ff39fa1d1ecaabe8129d2848c8d7a5a916b9760",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PS1 has a dashed-separator line, then a second line"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 set with exit code and %n@%m"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 %n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 %m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PS1 calls git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ZSH_THEME_GIT_PROMPT_DIRTY shows *"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 %(?..%?  ↵)"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "PS1 %~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPS1 += virtualenv_prompt_info"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no version helpers"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 237,
+        "bg": "default"
+      },
+      {
+        "fg": 32,
+        "bg": "default"
+      },
+      {
+        "fg": 105,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 75,
+        "bg": "default"
+      },
+      {
+        "fg": 78,
+        "bg": "default"
+      },
+      {
+        "fg": 214,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "FG[237] dashes/user@host, FG[032] path, FG[105] prompt char, fg red PS2/exit code, FG[075]/[078] git, FG[214] dirty"
+  }
+}

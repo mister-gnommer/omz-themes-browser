@@ -1,0 +1,106 @@
+{
+  "theme": "pygmalion-virtualenv",
+  "themeSha256": "eb89579b2036a9489a73ddfed7b3766f0e6d56fc921752138904a7480786f6e2",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "precmd adds nl when expanded prompt >40 chars"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ⚡"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or exit-based change"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%0~ (0 = untruncated)"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %c/%1~"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_virtualenv_prompt_info calls virtualenv_prompt_info"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "pyenv_prompt_info only compared, never printed"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "fg magenta %n, cyan @/%0~/⇒, yellow %m/dirty, red :/|, green git; blue inline venv prefix unreachable (never called with 'inline')"
+  },
+  "lintWaivers": [
+    {
+      "rule": "language-version",
+      "detail": "pyenv_prompt_info",
+      "reason": "pyenv_prompt_info is only compared, never displayed"
+    },
+    {
+      "rule": "colors",
+      "detail": "4",
+      "reason": "blue prefix only in the 'inline' branch, which is never called"
+    }
+  ]
+}

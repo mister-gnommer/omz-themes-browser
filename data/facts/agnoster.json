@@ -1,0 +1,242 @@
+{
+  "theme": "agnoster",
+  "themeSha256": "22c4f5cca6ae061e9b388f26d31bf9c030292cb15da5398103adc8ab5a3c58c3",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": true,
+  "tags": {
+    "two-line": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "single PROMPT line: build_prompt segments + space"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT/RPS1"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_context shows %n@%m when USERNAME!=DEFAULT_USER or SSH_CLIENT"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_context %n@%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_git: git symbolic-ref HEAD branch in segment"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "parse_git_dirty picks dirty/clean colors; vcs_info %u%c marks; ahead/behind char"
+    },
+    "time": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no time escapes"
+    },
+    "exit-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_status shows ✘ or numeric RETVAL when nonzero"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_dir uses %~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~; inline mode (default off) shows repo root plus relative part, still full"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "prompt_virtualenv: VIRTUAL_ENV and CONDA_DEFAULT_ENV segments"
+    },
+    "language-version": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no ruby/nvm/pyenv helpers (tf_prompt_info is terraform)"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 0,
+        "bg": 4
+      },
+      {
+        "fg": 7,
+        "bg": 4
+      },
+      {
+        "fg": "default",
+        "bg": 0
+      },
+      {
+        "fg": 7,
+        "bg": 0
+      },
+      {
+        "fg": 3,
+        "bg": 0
+      },
+      {
+        "fg": 1,
+        "bg": 0
+      },
+      {
+        "fg": 6,
+        "bg": 0
+      },
+      {
+        "fg": 0,
+        "bg": 2
+      },
+      {
+        "fg": 7,
+        "bg": 2
+      },
+      {
+        "fg": 0,
+        "bg": 3
+      },
+      {
+        "fg": 7,
+        "bg": 1
+      },
+      {
+        "fg": 0,
+        "bg": 5
+      },
+      {
+        "fg": 7,
+        "bg": 5
+      },
+      {
+        "fg": 3,
+        "bg": 1
+      },
+      {
+        "fg": 3,
+        "bg": 5
+      },
+      {
+        "fg": 0,
+        "bg": 1
+      },
+      {
+        "fg": 0,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": 1
+      },
+      {
+        "fg": 4,
+        "bg": 2
+      },
+      {
+        "fg": 4,
+        "bg": 5
+      },
+      {
+        "fg": 4,
+        "bg": 0
+      },
+      {
+        "fg": 4,
+        "bg": 3
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": 1
+      },
+      {
+        "fg": 5,
+        "bg": 2
+      },
+      {
+        "fg": 5,
+        "bg": 0
+      },
+      {
+        "fg": 5,
+        "bg": 4
+      },
+      {
+        "fg": 5,
+        "bg": 3
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": 5
+      },
+      {
+        "fg": 1,
+        "bg": 4
+      },
+      {
+        "fg": 1,
+        "bg": 2
+      },
+      {
+        "fg": 1,
+        "bg": 3
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 2,
+        "bg": 5
+      },
+      {
+        "fg": 2,
+        "bg": 0
+      },
+      {
+        "fg": 2,
+        "bg": 4
+      },
+      {
+        "fg": 2,
+        "bg": 3
+      },
+      {
+        "fg": 2,
+        "bg": 1
+      },
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": 2
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "traced AGNOSTER_* defaults for dark (CURRENT_FG black, default fg default) and light (white) branches; segment text pairs plus every ordered separator transition (prev bg on next bg, final to default); root %F{yellow} and status symbol colors on black bg; user overrides not considered"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "theme": "fino-time",
+  "themeSha256": "eff778a83f6b003a840df1c05d902d253683633292960555bc5c81831465d55c",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "╭─ line and ╰─ line"
+    },
+    "right-prompt": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no RPROMPT"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "box_name uses $SHORT_HOST/$HOST"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "git_prompt_info"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "DIRTY ✘✘✘ / CLEAN ✔"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%D - %*"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %?"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "%~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "virtualenv_info uses $CONDA_DEFAULT_ENV/$VIRTUAL_ENV"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "ruby_prompt_info"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 40,
+        "bg": "default"
+      },
+      {
+        "fg": 239,
+        "bg": "default"
+      },
+      {
+        "fg": 33,
+        "bg": "default"
+      },
+      {
+        "fg": 226,
+        "bg": "default"
+      },
+      {
+        "fg": 202,
+        "bg": "default"
+      },
+      {
+        "fg": 243,
+        "bg": "default"
+      }
+    ],
+    "confidence": "low",
+    "evidence": "$FG[n] indices; $fg[255] is undefined in zsh colors (renders default fg, so omitted); branch name text therefore uncolored"
+  }
+}

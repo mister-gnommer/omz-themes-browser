@@ -1,0 +1,102 @@
+{
+  "theme": "bureau",
+  "themeSha256": "18d0e03bd448f8354535b99b7d81ef28e0f38d49235f10917a2eae25f538bd1a",
+  "briefSha256": "1dafec94cc8ded2c7bb19c4c4265aa0c2e1da34a1f241dfd166349f81cb73646",
+  "nerd-font": false,
+  "tags": {
+    "two-line": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "precmd prints user@host path [time] line above one-line PROMPT '> $ '; not part of PROMPT itself"
+    },
+    "right-prompt": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "RPROMPT='$(nvm_prompt_info) $(bureau_git_prompt)'"
+    },
+    "user": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_USERNAME %n"
+    },
+    "host": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_USERNAME ...@%m"
+    },
+    "git-branch": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "bureau_git_info branch in bureau_git_prompt"
+    },
+    "git-status": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "staged/unstaged/untracked/clean/ahead/behind symbols"
+    },
+    "time": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_1RIGHT [%*]"
+    },
+    "exit-status": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no %? or failure-dependent change"
+    },
+    "path-full": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "_PATH %~"
+    },
+    "path-short": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "only %~"
+    },
+    "venv": {
+      "value": false,
+      "confidence": "high",
+      "evidence": "no venv helpers"
+    },
+    "language-version": {
+      "value": true,
+      "confidence": "high",
+      "evidence": "nvm_prompt_info in RPROMPT"
+    }
+  },
+  "colors": {
+    "pairs": [
+      {
+        "fg": 2,
+        "bg": "default"
+      },
+      {
+        "fg": 7,
+        "bg": "default"
+      },
+      {
+        "fg": 6,
+        "bg": "default"
+      },
+      {
+        "fg": 5,
+        "bg": "default"
+      },
+      {
+        "fg": 3,
+        "bg": "default"
+      },
+      {
+        "fg": 1,
+        "bg": "default"
+      },
+      {
+        "fg": 4,
+        "bg": "default"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "bold green ± / ✓ / staged, bold white branch/path/user, cyan ahead, magenta behind, yellow unstaged, red untracked/root, blue stash, green $; unmerged/diverged undefined so no color"
+  }
+}
