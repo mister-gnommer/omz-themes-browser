@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { factsPath, listFacts, TAGS } from "./facts.ts";
 import { needsNerdFont } from "./nerd-font.ts";
-import { hashThemes, themePath, themeSet, type Source } from "./source.ts";
+import { verifyTree } from "./fetch.ts";
+import { baselineHashes, exclusionErrors, hashThemes, themePath, themeSet, type Source } from "./source.ts";
 
 const RECORD_KEYS = new Set(["theme", "themeSha256", "briefSha256", "nerd-font", "tags", "colors", "lintWaivers"]);
 const TAG_SET = new Set<string>(TAGS);
@@ -16,7 +17,13 @@ function isNonEmptyString(x: unknown): x is string {
 }
 
 function isColor(x: unknown): boolean {
-  return x === "default" || (Number.isInteger(x) && typeof x === "number" && x >= 0 && x <= 255);
+  if (x === "default") {
+    return true;
+  }
+  if (typeof x !== "number" || !Number.isInteger(x)) {
+    return false;
+  }
+  return x >= 0 && x <= 255;
 }
 
 /**
@@ -34,6 +41,10 @@ function judgedErrors(fact: Record<string, unknown>, label: string): string[] {
   return errors;
 }
 
+/**
+ * Checks that `tags` holds exactly the vocabulary, each with a boolean value and valid evidence.
+ * @returns error messages, empty when valid
+ */
 function tagErrors(tags: unknown): string[] {
   if (!isObject(tags)) {
     return ["tags: must be an object"];
@@ -58,6 +69,10 @@ function tagErrors(tags: unknown): string[] {
   return errors;
 }
 
+/**
+ * Checks the color list: evidence, and pairs of valid colors that are not both `default`.
+ * @returns error messages, empty when valid
+ */
 function colorErrors(colors: unknown): string[] {
   if (!isObject(colors)) {
     return ["colors: must be an object"];
@@ -78,6 +93,10 @@ function colorErrors(colors: unknown): string[] {
   return errors;
 }
 
+/**
+ * Checks optional lint waivers: each needs a rule, the matched detail and a reason.
+ * @returns error messages, empty when valid
+ */
 function waiverErrors(waivers: unknown): string[] {
   if (waivers === undefined) {
     return [];
@@ -125,7 +144,8 @@ export function validateRecord(raw: unknown, name: string): string[] {
 
 /**
  * Validates every facts record against the theme set of an extracted tree: presence, shape,
- * source hash and the stamped nerd-font fact.
+ * source hash and the stamped nerd-font fact. Also checks the exclusion list and, outside a
+ * repin, that the tree still matches the pinned baseline.
  * @param tree extracted tree of the active commit
  * @returns error messages, empty when everything is valid
  */
@@ -133,7 +153,12 @@ export function validateAll(tree: string, source: Source, factsDir?: string): st
   const themes = themeSet(tree, source);
   const hashes = hashThemes(tree);
   const facts = new Set(listFacts(factsDir));
-  const errors: string[] = [];
+  const errors: string[] = exclusionErrors(source, tree);
+
+  const baseline = source.pending === null ? baselineHashes(source) : null;
+  if (baseline) {
+    errors.push(...verifyTree(tree, baseline).map((file) => `${file}: differs from the pinned source (re-fetch)`));
+  }
 
   for (const theme of themes) {
     if (!facts.has(theme)) {

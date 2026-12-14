@@ -13,6 +13,8 @@ export type Source = {
   themes: HashMap;
   /** Hashes of `lib/*.zsh` at the baseline commit, keyed by file name. */
   lib: HashMap;
+  /** Hash of LICENSE.txt at the baseline commit; it supplies the catalog's copyright line. */
+  license: string | null;
   /** Theme files that are not themes, with the reason. */
   exclude: Record<string, string>;
   /** Commit being moved to; its tree is fetched unverified until accepted. */
@@ -28,12 +30,85 @@ export function sha256(data: string | Buffer): string {
   return createHash("sha256").update(data).digest("hex");
 }
 
+function isStringMap(x: unknown): x is Record<string, string> {
+  if (typeof x !== "object" || x === null || Array.isArray(x)) {
+    return false;
+  }
+  return Object.values(x).every((v) => typeof v === "string");
+}
+
+function isNullableString(x: unknown): x is string | null {
+  return x === null || typeof x === "string";
+}
+
 /**
- * Reads data/source.json.
+ * Checks the shape of a parsed source record.
+ * @returns problems found, empty when the shape is valid
+ */
+export function sourceShapeErrors(raw: unknown): string[] {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return ["must be an object"];
+  }
+  const record: Record<string, unknown> = { ...raw };
+  const errors: string[] = [];
+  if (typeof record.repo !== "string") {
+    errors.push("repo must be a string");
+  }
+  for (const key of ["commit", "pending", "license"]) {
+    if (!isNullableString(record[key])) {
+      errors.push(`${key} must be a string or null`);
+    }
+  }
+  for (const key of ["themes", "lib", "exclude"]) {
+    if (!isStringMap(record[key])) {
+      errors.push(`${key} must map names to strings`);
+    }
+  }
+  return errors;
+}
+
+/**
+ * Reads data/source.json, failing loudly on a malformed file rather than letting missing
+ * fields turn into `undefined` downstream.
  * @param file path override for tests
  */
 export function readSource(file: string = SOURCE_FILE): Source {
-  return JSON.parse(readFileSync(file, "utf8"));
+  const raw: unknown = JSON.parse(readFileSync(file, "utf8"));
+  const errors = sourceShapeErrors(raw);
+  if (errors.length > 0) {
+    throw new Error(`${file}: ${errors.join("; ")}`);
+  }
+  // sourceShapeErrors checked every field of Source above, so the cast is safe.
+  return raw as Source;
+}
+
+/**
+ * Checks the exclusion list against an extracted tree: each entry needs a reason and must name
+ * a theme file that exists.
+ * @returns problems found, empty when valid
+ */
+export function exclusionErrors(source: Source, tree: string): string[] {
+  const themes = hashThemes(tree);
+  return Object.entries(source.exclude).flatMap(([name, reason]) => {
+    const errors: string[] = [];
+    if (reason.trim() === "") {
+      errors.push(`exclude.${name}: reason is empty`);
+    }
+    if (!(name in themes)) {
+      errors.push(`exclude.${name}: no such theme file in the pinned source`);
+    }
+    return errors;
+  });
+}
+
+/**
+ * Hashes the baseline expects for the accepted commit; null while no commit is accepted.
+ */
+export function baselineHashes(source: Source): { themes: HashMap; lib: HashMap; license: string | null } | null {
+  if (source.commit === null) {
+    return null;
+  }
+  return { themes: source.themes, lib: source.lib, license: source.license };
 }
 
 /**
@@ -86,6 +161,14 @@ export function hashThemes(tree: string): HashMap {
  */
 export function hashLib(tree: string): HashMap {
   return hashFiles(join(tree, "lib"), ".zsh", false);
+}
+
+/**
+ * Hash of LICENSE.txt in an extracted tree, or null if the tree has none.
+ */
+export function hashLicense(tree: string): string | null {
+  const file = join(tree, "LICENSE.txt");
+  return existsSync(file) ? sha256(readFileSync(file)) : null;
 }
 
 /**

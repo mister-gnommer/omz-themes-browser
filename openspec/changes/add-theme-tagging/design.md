@@ -45,10 +45,11 @@ scripts/*.ts              # fetch, repin, stamp, lint, detect-changes, validate,
 One file per theme keeps diffs and incremental re-tags small. `themes.json` is committed so the future site builds with no network access or tooling.
 
 ### Fetch, verify, repin
-- `fetch` downloads `codeload.github.com/ohmyzsh/ohmyzsh/tar.gz/<commit>` and extracts `themes/` and `lib/` into a temp dir, verifies hashes against `source.json`, then renames the dir to `.cache/omz/<commit>/`. A half-finished run never leaves a usable-looking cache.
+- `fetch` downloads `codeload.github.com/ohmyzsh/ohmyzsh/tar.gz/<commit>` and extracts `themes/` and `lib/` into a temp dir, verifies hashes against `source.json`, then renames the dir to `.cache/omz/<commit>/`. A half-finished run never leaves a usable-looking cache. An existing cache is re-verified on every run; if it no longer matches, fetch deletes it and downloads again.
 - `repin <commit>` writes the new commit as `pending` next to the current baseline and fetches it without verifying.
 - `detect-changes` compares the pending tree against the baseline hashes.
-- `repin --accept` promotes the pending commit and hashes to the baseline once re-tagging is done.
+- `repin --accept` promotes the pending commit and hashes to the baseline. It refuses while any facts record fails validation against the pending tree, because accepting erases the "lib changed" signal.
+- `build --check` fails while a commit is pending, so CI never accepts a catalog built from an unverified tree.
 
 This sequencing is why fetch cannot simply overwrite lib hashes.
 
@@ -104,7 +105,7 @@ The palette is a placeholder until data exists. With xterm's `#0000ee`, blue on 
 6. `build` regenerates the catalog.
 
 ### CI
-A GitHub Actions workflow runs on push and PR:
+A GitHub Actions workflow runs on pushes to `main` and on pull requests (a PR branch is not built twice):
 - `npm ci`, fetch (with verification), `tsc --noEmit`, tests
 - `validate`, `lint-facts`, `build --check`
 

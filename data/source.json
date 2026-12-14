@@ -169,6 +169,7 @@
     "theme-and-appearance.zsh": "015124014cb6389832232c3c66abf4f0717d81209a81c6ebcd51dc2c59899bca",
     "vcs_info.zsh": "59bab4934458a7ffa0764e4c6582a5257f2c6f6c3ea138db347c1e8f0f3a02b9"
   },
+  "license": "6772e603fd19666902ab7541f49f3d9e92637539fb0840605615d8c6d18fc3f6",
   "exclude": {
     "random": "launcher that loads a random theme; defines no prompt"
   },

@@ -22,13 +22,27 @@ export function copyrightLine(license: string): string {
 }
 
 /**
+ * Orders records by theme name in UTF-16 code-unit order. `localeCompare` is avoided on purpose:
+ * its result depends on the ICU build, which would break byte-identical rebuilds.
+ */
+function byThemeName(a: FactsRecord, b: FactsRecord): number {
+  if (a.theme < b.theme) {
+    return -1;
+  }
+  if (a.theme > b.theme) {
+    return 1;
+  }
+  return 0;
+}
+
+/**
  * Serializes the catalog the site consumes. Output depends only on the input values, with
  * entries sorted by name and keys in a fixed order, so rebuilding is byte-identical.
  * Evidence and confidence are left out: the UI needs values only.
  */
 export function buildCatalog(input: CatalogInput): string {
   const themes = [...input.records]
-    .sort((a, b) => (a.theme < b.theme ? -1 : a.theme > b.theme ? 1 : 0))
+    .sort(byThemeName)
     .map((r) => {
       const { light, dark } = verdicts(r.colors.pairs, input.palette);
       const tags: Record<string, boolean> = {};
@@ -48,4 +62,21 @@ export function buildCatalog(input: CatalogInput): string {
     themes,
   };
   return JSON.stringify(catalog, null, 2) + "\n";
+}
+
+/**
+ * Decides whether CI may accept the committed catalog.
+ * @param pending pending repin commit from source.json; its tree was never hash-verified
+ * @param committed contents of data/themes.json, or null when it does not exist
+ * @param fresh catalog just built from the facts
+ * @returns why the check fails, or null when the committed catalog is current
+ */
+export function catalogCheckError(pending: string | null, committed: string | null, fresh: string): string | null {
+  if (pending !== null) {
+    return "repin in progress (data/source.json has a pending commit); run `npm run repin -- --accept` before merging";
+  }
+  if (committed !== fresh) {
+    return "data/themes.json is stale; run `npm run build` and commit it";
+  }
+  return null;
 }

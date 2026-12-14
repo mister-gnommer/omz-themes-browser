@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildCatalog, copyrightLine } from "./lib/catalog.ts";
+import { buildCatalog, catalogCheckError, copyrightLine } from "./lib/catalog.ts";
 import { readFacts } from "./lib/facts.ts";
 import { REFERENCE_PALETTE } from "./lib/legibility.ts";
 import { CATALOG_FILE, treeDir } from "./lib/paths.ts";
@@ -27,9 +27,10 @@ const catalog = buildCatalog({
 });
 
 if (check) {
-  const current = existsSync(CATALOG_FILE) ? readFileSync(CATALOG_FILE, "utf8") : "";
-  if (current !== catalog) {
-    console.error("data/themes.json is stale; run `npm run build` and commit it");
+  const committed = existsSync(CATALOG_FILE) ? readFileSync(CATALOG_FILE, "utf8") : null;
+  const problem = catalogCheckError(source.pending, committed, catalog);
+  if (problem !== null) {
+    console.error(problem);
     process.exit(1);
   }
   console.log("data/themes.json is up to date");

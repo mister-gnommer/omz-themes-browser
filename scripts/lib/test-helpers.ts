@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { TAGS, type ColorPair, type FactsRecord, type Tag } from "./facts.ts";
 import { needsNerdFont } from "./nerd-font.ts";
-import { sha256 } from "./source.ts";
+import { emptySource } from "./repin.ts";
+import { hashLib, hashLicense, hashThemes, sha256, type Source } from "./source.ts";
 
 export type TreeSpec = { themes?: Record<string, string>; lib?: Record<string, string> };
 
@@ -52,4 +53,11 @@ export function writeTree(dir: string, spec: TreeSpec): string {
     writeFileSync(join(dir, "lib", name), body);
   }
   return dir;
+}
+
+/**
+ * A source record pinned to `tree` as its baseline, without the facts check `acceptRepin` makes.
+ */
+export function pinnedSource(tree: string, commit = "1".repeat(40)): Source {
+  return { ...emptySource(), commit, themes: hashThemes(tree), lib: hashLib(tree), license: hashLicense(tree) };
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildCatalog, copyrightLine, type CatalogInput } from "./catalog.ts";
+import { buildCatalog, catalogCheckError, copyrightLine, type CatalogInput } from "./catalog.ts";
 import { REFERENCE_PALETTE } from "./legibility.ts";
 import { validRecord } from "./test-helpers.ts";
 
@@ -32,9 +32,14 @@ test("entries are sorted, carry values only, and the catalog carries source and 
   assert.equal(catalog.legibility.palette, REFERENCE_PALETTE.name);
 });
 
-test("a changed fact changes the output", () => {
-  const changed = input([validRecord("zeta", "x", { user: false }), validRecord("alpha", "y")]);
-  assert.notEqual(buildCatalog(changed), buildCatalog(input()));
+test("check mode fails on a changed fact, a missing catalog, or a pending repin", () => {
+  const committed = buildCatalog(input());
+  const changed = buildCatalog(input([validRecord("zeta", "x", { user: false }), validRecord("alpha", "y")]));
+
+  assert.equal(catalogCheckError(null, committed, buildCatalog(input())), null);
+  assert.match(catalogCheckError(null, committed, changed) ?? "", /stale/);
+  assert.match(catalogCheckError(null, null, committed) ?? "", /stale/);
+  assert.match(catalogCheckError("d".repeat(40), committed, committed) ?? "", /repin in progress/);
 });
 
 test("copyright line is read from the license text", () => {

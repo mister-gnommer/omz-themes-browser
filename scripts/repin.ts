@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { githubTarball, installTree } from "./lib/fetch.ts";
 import { SOURCE_FILE, treeDir } from "./lib/paths.ts";
 import { acceptRepin, emptySource, startRepin } from "./lib/repin.ts";
-import { readSource, writeSource } from "./lib/source.ts";
+import { diffHashes, hashLib, readSource, writeSource } from "./lib/source.ts";
 
 const arg = process.argv[2];
 const source = existsSync(SOURCE_FILE) ? readSource() : emptySource();
@@ -16,8 +16,9 @@ try {
     if (!existsSync(tree)) {
       throw new Error("pending tree not fetched; run `npm run fetch` first");
     }
+    const libChanged = diffHashes(source.lib, hashLib(tree)).length;
     writeSource(acceptRepin(source, tree));
-    console.log(`baseline is now ${source.pending}`);
+    console.log(`baseline is now ${source.pending} (${libChanged} lib file(s) changed since the previous baseline)`);
   } else if (arg) {
     const next = startRepin(source, arg);
     writeSource(next);

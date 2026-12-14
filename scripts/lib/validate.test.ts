@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { writeFacts, type FactsRecord } from "./facts.ts";
 import { emptySource } from "./repin.ts";
+import { sha256, sourceShapeErrors } from "./source.ts";
 import { validateAll, validateRecord } from "./validate.ts";
 import { tempDir, validRecord, writeTree } from "./test-helpers.ts";
 
@@ -36,6 +37,28 @@ test("missing and orphan records are named", () => {
 test("excluded file with a record fails", () => {
   const { tree, facts } = setup([validRecord("one", ONE), validRecord("two", TWO), validRecord("random", "# launcher")]);
   assert.deepEqual(validateAll(tree, source, facts), ["random: excluded from the theme set but has a facts record"]);
+});
+
+test("exclusions need a reason and an existing theme file", () => {
+  const { tree, facts } = setup([validRecord("one", ONE), validRecord("two", TWO)]);
+  const bad = { ...source, exclude: { random: " ", ghost: "gone upstream" } };
+  assert.deepEqual(validateAll(tree, bad, facts), [
+    "exclude.random: reason is empty",
+    "exclude.ghost: no such theme file in the pinned source",
+  ]);
+});
+
+test("a tree that drifted from the accepted baseline is reported", () => {
+  const { tree, facts } = setup([validRecord("one", ONE), validRecord("two", TWO)]);
+  const pinned = { ...source, commit: "1".repeat(40), themes: { one: sha256(ONE), two: sha256("other"), random: sha256("# launcher") } };
+  assert.deepEqual(validateAll(tree, pinned, facts), ["themes/two.zsh-theme: differs from the pinned source (re-fetch)"]);
+});
+
+test("malformed source.json fails loudly", () => {
+  assert.deepEqual(sourceShapeErrors({ ...source, pending: undefined, exclude: { random: 1 } }), [
+    "pending must be a string or null",
+    "exclude must map names to strings",
+  ]);
 });
 
 test("stale theme hash and unstamped nerd-font are caught", () => {
