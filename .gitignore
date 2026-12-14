@@ -7,3 +7,4 @@ dist/
 .claude/.cc-writes/
 .idea/
 .vscode/
+.cache/
