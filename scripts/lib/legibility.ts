@@ -27,14 +27,16 @@ const VSCODE_LIGHT: Ansi16 = [
   "#666666", "#cd3131", "#14ce14", "#b5ba00", "#0451a5", "#bc05bc", "#0598bc", "#a5a5a5",
 ];
 
+const TANGO_PALETTE: Palette = { name: "tango", light: TANGO, dark: TANGO };
+
 export const PALETTES: Palette[] = [
   { name: "xterm", light: XTERM, dark: XTERM },
-  { name: "tango", light: TANGO, dark: TANGO },
+  TANGO_PALETTE,
   { name: "vscode", light: VSCODE_LIGHT, dark: VSCODE_DARK },
 ];
 
 /** The palette catalog verdicts use, chosen from the palette report (see design.md). */
-export const REFERENCE_PALETTE: Palette = { name: "tango", light: TANGO, dark: TANGO };
+export const REFERENCE_PALETTE: Palette = TANGO_PALETTE;
 
 type Rgb = [number, number, number];
 
@@ -72,6 +74,9 @@ function resolve(color: Color, role: "fg" | "bg", mode: Mode, palette: Palette):
   return darkText ? [0, 0, 0] : [255, 255, 255];
 }
 
+/**
+ * WCAG 2 relative luminance: sRGB channels linearized, then weighted by perceived brightness.
+ */
 function luminance([r, g, b]: Rgb): number {
   const lin = (c: number): number => {
     const s = c / 255;

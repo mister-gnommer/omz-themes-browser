@@ -19,6 +19,9 @@ export function normalizeColor(token: string): Color | null {
   if (token === "default") {
     return "default";
   }
+  if (!Object.hasOwn(COLOR_NAMES, token)) {
+    return null;
+  }
   return COLOR_NAMES[token] ?? null;
 }
 
@@ -30,8 +33,13 @@ export function sgrColors(params: string, literal: string): ColorUse[] {
   const uses: ColorUse[] = [];
   for (let i = 0; i < codes.length; i++) {
     const code = codes[i] ?? 0;
-    const extended = codes[i + 1] === 5 && codes[i + 2] !== undefined;
-    if ((code === 38 || code === 48) && extended) {
+    const isExtendedPrefix = code === 38 || code === 48;
+    const is256 = codes[i + 1] === 5 && codes[i + 2] !== undefined;
+    const isTrueColor = codes[i + 1] === 2;
+    if (isExtendedPrefix && isTrueColor) {
+      // 24-bit `38;2;r;g;b` has no index; skip it so r/g/b are not read as color codes.
+      i += 4;
+    } else if (isExtendedPrefix && is256) {
       uses.push({ role: code === 38 ? "fg" : "bg", color: codes[i + 2] ?? 0, literal });
       i += 2;
     } else if (code >= 30 && code <= 37) {

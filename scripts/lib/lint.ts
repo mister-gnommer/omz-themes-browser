@@ -28,9 +28,8 @@ const TAG_RULES: TagRule[] = [
 ];
 
 /**
- * Removes what would cause false matches: full-line comments, `%%` (a literal percent sign),
- * and the contents of `%D{...}` date formats, whose `%m`/`%d` mean month/day.
- * The `%D{...}` contents are kept for the time rule via a separate pass.
+ * Removes what would cause false matches in every rule: full-line comments and `%%` (a literal
+ * percent sign). Date formats are handled separately by `withoutDateFormats`.
  */
 export function stripForLint(source: string): string {
   return source
@@ -40,6 +39,10 @@ export function stripForLint(source: string): string {
     .replaceAll("%%", "");
 }
 
+/**
+ * Empties `%D{...}` date formats, whose `%m`/`%d` mean month/day; used by every rule except `time`,
+ * which needs the format to spot hour fields.
+ */
 function withoutDateFormats(source: string): string {
   return source.replace(/%D\{[^}]*\}/g, "%D{}");
 }

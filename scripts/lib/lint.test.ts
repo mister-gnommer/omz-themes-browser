@@ -48,7 +48,7 @@ test("color literals are normalized from every syntax", () => {
   const source = [
     "$fg[yellow] ${fg_bold[blue]} $fg_no_bold[red] $fg[grey] $bg[white]",
     "%F{001} %K{4} %F{208} ${FG[237]} $BG[017]",
-    "%{\\e[0;94m%} \\033[38;5;215m \\e[1;30m \\e[42m",
+    "%{\\e[0;94m%} \\033[38;5;215m \\e[1;30m \\e[42m \\e[38;2;40;50;60m",
     "$fg[orange] $fg[$NCOLOR] %F{$CURRENT_BG} $fg_bold[default]",
   ].join("\n");
   const found = findColorLiterals(source).map((u) => `${u.role}:${u.color}`);

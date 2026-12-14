@@ -13,5 +13,5 @@ test("one row per palette with counts from the records", () => {
 
   assert.deepEqual(rows.map((r) => r.palette), PALETTES.map((p) => p.name));
   assert.deepEqual(rows[0], { palette: "xterm", total: 2, light: 1, dark: 2, both: 1 });
-  assert.equal(formatReport(rows).split("\n").length, PALETTES.length + 1);
+  assert.match(formatReport(rows), /^xterm\s+1\s+2\s+1\s+\(of 2\)$/m);
 });
