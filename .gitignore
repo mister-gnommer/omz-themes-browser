@@ -1,0 +1,9 @@
+tmp/
+node_modules/
+dist/
+.env
+.env.*
+.claude/settings.local.json
+.claude/.cc-writes/
+.idea/
+.vscode/
