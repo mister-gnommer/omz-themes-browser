@@ -39,6 +39,37 @@ To move to a newer Oh My Zsh:
 
 Changing the reference palette or the contrast threshold in [`scripts/lib/legibility.ts`](scripts/lib/legibility.ts) also needs a `npm run build`.
 
+## Terminal previews
+
+Run `npm run fetch` first. Local generation needs Linux, Podman, curl and tar. The first
+build downloads the pinned Debian image and packages, JetBrains Mono NL Nerd Font
+Mono and additional Oh My Zsh files. Each capture runs as an unprivileged user in
+a fresh, offline container with its own Xvfb display. CI and the static site build
+need no container.
+
+```sh
+npm run previews             # refresh missing, damaged or stale sets
+npm run previews -- blinks   # force all modes for one exact catalog name
+npm run previews -- --all    # force every theme
+npm run previews -- --check  # check metadata and hashes without rendering
+```
+
+Keep `data/previews/manifest.json` and the PNGs together in Git. Each theme has
+`dark.png` and `light.png` with default settings. A true `light-variant` tag
+adds `light-variant.png` with the setting recorded in the manifest. This is
+independent of the contrast verdict. Both light captures use the same Tango palette.
+The browser does not yet display previews.
+
+The session shows `ls`, `cd projects/atlas` and `false` in an 80-column XTerm.
+Only emotty loads plugins (emoji and emotty). To review a repin, extract
+the new upstream archive and compare the files listed in
+`scripts/preview/runtime.sha256`. Review new dependencies and light settings
+in changed themes, update `scripts/lib/light-variants.ts` if needed, then
+replace the checksum file's comment with the accepted commit and refresh its
+SHA-256 lines from the reviewed tree. Rebuild the catalog, regenerate previews
+and run the check above. If a cached download fails verification, remove only
+the reported cached file and retry.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The theme data is derived from Oh My Zsh (MIT, © Robby Russell and contributors), see [NOTICE](NOTICE).
