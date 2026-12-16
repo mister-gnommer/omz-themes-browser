@@ -37,13 +37,13 @@
 
 ## 3. Page
 
-- [ ] 3.1 Add `site/index.html` and `site/style.css`. Verify with a test that reads both files and finds no absolute or protocol-relative URL in any `src`, stylesheet `href` or CSS `url()`, and that the stylesheet contains the `[hidden]` rule. They need:
+- [x] 3.1 Add `site/index.html` and `site/style.css`. Verify with a test that reads both files and finds no absolute or protocol-relative URL in any `src`, stylesheet `href` or CSS `url()`, and that the stylesheet contains the `[hidden]` rule. They need:
   - only relative URLs, and system fonts
   - `prefers-color-scheme` support and a visible `:focus-visible` outline
   - `[hidden] { display: none !important; }`
   - a sidebar layout that stacks on narrow screens
   - an `aria-live="polite"` count, a results heading with `tabindex="-1"`, and a form with `autocomplete="off"`
-- [ ] 3.2 Implement `site/src/main.ts` as glue over the pure modules. Verify `npm run typecheck` passes and the file contains no logic that `view.ts` or `filters.ts` should own. It must:
+- [x] 3.2 Implement `site/src/main.ts` as glue over the pure modules. Verify `npm run typecheck` passes and the file contains no logic that `view.ts` or `filters.ts` should own. It must:
   - fetch `new URL("themes.json", import.meta.url)`, run the catalog check, and show a `role="alert"` error on failure
   - render every entry once, and one fieldset per fact with Show/Any/Hide radios named `f-<fact>`, grouped as in design.md and with descriptions
   - show the "true if ever shown" note and the palette note
