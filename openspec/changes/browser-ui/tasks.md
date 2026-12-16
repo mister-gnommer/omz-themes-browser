@@ -2,7 +2,7 @@
 
 ## 1. Site tooling
 
-- [ ] 1.1 Set up the TypeScript configs and scripts. Verify `npm run typecheck` and `npm test` pass with a placeholder `site/src/main.ts`, and that `typecheck` writes nothing to `dist/`.
+- [x] 1.1 Set up the TypeScript configs and scripts. Verify `npm run typecheck` and `npm test` pass with a placeholder `site/src/main.ts`, and that `typecheck` writes nothing to `dist/`.
   - Add a standalone `site/tsconfig.json` with the settings listed in design.md.
   - Add `site/src/**/*.test.ts` to the root `tsconfig.json` includes.
   - Set `typecheck` to `tsc && tsc -p site --noEmit`.
@@ -10,15 +10,15 @@
 
 ## 2. Page logic
 
-- [ ] 2.1 Implement `site/src/facts.ts`: label, one-line description and group for each of the 15 facts, in display order. Verify with a parity test that reads `data/themes.json` and asserts the table equals every entry's `tags` keys.
-- [ ] 2.2 Implement `site/src/catalog.ts`: the site's `Catalog` type and a check that returns the catalog sorted case-insensitively, or an error message. Verify with unit tests:
+- [x] 2.1 Implement `site/src/facts.ts`: label, one-line description and group for each of the 15 facts, in display order. Verify with a parity test that reads `data/themes.json` and asserts the table equals every entry's `tags` keys.
+- [x] 2.2 Implement `site/src/catalog.ts`: the site's `Catalog` type and a check that returns the catalog sorted case-insensitively, or an error message. Verify with unit tests:
   - the real `data/themes.json` passes
   - `agnoster` sorts before `Soliah`
   - an entry missing a table fact fails
   - a non-boolean fact value fails
   - a missing `themes` array fails
   - an extra fact is ignored
-- [ ] 2.3 Implement `site/src/filters.ts`: the filter state, matching, and URL parsing and serializing (`show=` and `hide=`). Verify with unit tests:
+- [x] 2.3 Implement `site/src/filters.ts`: the filter state, matching, and URL parsing and serializing (`show=` and `hide=`). Verify with unit tests:
   - all don't care matches everything
   - show plus hide combined with AND
   - light-friendly and dark-friendly both required
@@ -28,8 +28,8 @@
   - a fact in both `show` and `hide` counts as don't care
   - serializing always uses the same order
   - a parse-then-serialize round trip
-- [ ] 2.4 Implement `site/src/links.ts`: wiki anchors with collision suffixes, and the `ZSH_THEME="<name>"` line. Verify with unit tests for `agnoster`, `Soliah` (`#soliah`), and the `wezm` / `wezm+` pair (`#wezm` / `#wezm-1`).
-- [ ] 2.5 Implement `site/src/view.ts`. Verify with unit tests for each output, including the zero-match count and the `agnoster` entry, whose true facts include `nerd-font`. It covers:
+- [x] 2.4 Implement `site/src/links.ts`: wiki anchors with collision suffixes, and the `ZSH_THEME="<name>"` line. Verify with unit tests for `agnoster`, `Soliah` (`#soliah`), and the `wezm` / `wezm+` pair (`#wezm` / `#wezm-1`).
+- [x] 2.5 Implement `site/src/view.ts`. Verify with unit tests for each output, including the zero-match count and the `agnoster` entry, whose true facts include `nerd-font`. It covers:
   - the count text ("N of M themes")
   - each entry's view-model: true-fact labels, source and wiki links, the `.zshrc` line
   - the palette note (`tango` and `3` become "Tango" and "3:1")
