@@ -54,11 +54,11 @@
 
 ## 4. Build and serve
 
-- [ ] 4.1 Implement `scripts/site-build.ts` (`npm run site:build`, always into `dist/`). The build function takes the output folder. It empties the folder, runs `tsc -p site`, and copies `site/index.html`, `site/style.css`, `data/themes.json`, `NOTICE` and `LICENSE`. Verify with a test that builds into a temp dir and checks:
+- [x] 4.1 Implement `scripts/site-build.ts` (`npm run site:build`, always into `dist/`). The build function takes the output folder. It empties the folder, runs `tsc -p site`, and copies `site/index.html`, `site/style.css`, `data/themes.json`, `NOTICE` and `LICENSE`. Verify with a test that builds into a temp dir and checks:
   - `index.html`, `main.js` and `style.css` exist
   - every emitted relative import ends in `.js`
   - `themes.json`, `NOTICE` and `LICENSE` are byte-identical to their originals
-- [ ] 4.2 Implement `scripts/site-serve.ts` (`npm run site:serve`): a `node:http` static server for `dist/` on `127.0.0.1`, on `PORT` or 8080, that prints its URL and sends correct MIME types. Verify:
+- [x] 4.2 Implement `scripts/site-serve.ts` (`npm run site:serve`): a `node:http` static server for `dist/` on `127.0.0.1`, on `PORT` or 8080, that prints its URL and sends correct MIME types. Verify:
   - unit tests of its path-resolution function: `/` maps to `index.html`, a nested file resolves, and `..` or `%2e%2e` traversal is refused
   - one command that starts the server in the background and fetches `/`, `/main.js`, `/themes.json` and `/NOTICE` with status 200. Run it outside the sandbox if the sandbox blocks the local port.
 

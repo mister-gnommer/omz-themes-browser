@@ -1,0 +1,25 @@
+// Local preview of dist/. It exists only so previewing needs no dependency; not for deployment.
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { DIST_DIR } from "./lib/paths.ts";
+import { contentType, resolveRequest } from "./lib/site-serve.ts";
+
+const port = Number(process.env.PORT ?? 8080);
+
+const server = createServer(async (request, response) => {
+  const file = resolveRequest(DIST_DIR, request.url ?? "/");
+  if (file === null) {
+    response.writeHead(403).end("forbidden");
+    return;
+  }
+  try {
+    const body = await readFile(file);
+    response.writeHead(200, { "content-type": contentType(file) }).end(body);
+  } catch {
+    response.writeHead(404).end("not found");
+  }
+});
+
+server.listen(port, "127.0.0.1", () => {
+  console.log(`serving ${DIST_DIR} at http://127.0.0.1:${port}/ (run npm run site:build first)`);
+});
