@@ -29,14 +29,19 @@ test("palette note names the palette and the ratio", () => {
   assert.match(paletteNote(realCatalog()), /Tango .*3:1/);
 });
 
-test("footer credits Oh My Zsh separately from the site and links commit and notices", () => {
+test("footer credits Oh My Zsh separately from the site, names its author and links commit and notices", () => {
   const catalog = realCatalog();
   const [credit = [], site = []] = footerParagraphs(catalog);
   const text = (p: typeof credit): string => p.map((s) => (typeof s === "string" ? s : s.text)).join("");
   const hrefs = [...credit, ...site].flatMap((s) => (typeof s === "string" ? [] : [s.href]));
 
   assert.ok(text(credit).includes(`Oh My Zsh is ${catalog.copyright}, released under the MIT license`));
-  assert.match(text(site), /not affiliated with Oh My Zsh/);
-  assert.doesNotMatch(text(site), /Copyright/);
-  assert.deepEqual(hrefs, [`${catalog.repo}/tree/${catalog.commit}`, "NOTICE", "LICENSE"]);
+  assert.match(text(site), /independent project by mister-gnommer, not affiliated with Oh My Zsh/);
+  assert.doesNotMatch(text(site), /Copyright|©/);
+  assert.deepEqual(hrefs, [
+    `${catalog.repo}/tree/${catalog.commit}`,
+    "NOTICE",
+    "https://github.com/mister-gnommer",
+    "LICENSE",
+  ]);
 });

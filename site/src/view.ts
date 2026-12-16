@@ -16,6 +16,9 @@ export type Link = { href: string; text: string };
 /** A footer paragraph: plain text interleaved with links. */
 export type Paragraph = (string | Link)[];
 
+/** Named in the footer as a mention, deliberately without a copyright notice. */
+const AUTHOR: Link = { href: "https://github.com/mister-gnommer", text: "mister-gnommer" };
+
 /**
  * Returns the result count line, e.g. "12 of 142 themes".
  */
@@ -62,7 +65,9 @@ export function footerParagraphs(catalog: Catalog): Paragraph[] {
       ".",
     ],
     [
-      "This browser is an independent project, not affiliated with Oh My Zsh. Its code is MIT-licensed; see ",
+      "This browser is an independent project by ",
+      AUTHOR,
+      ", not affiliated with Oh My Zsh. Its code is MIT-licensed; see ",
       { href: "LICENSE", text: "LICENSE" },
       ".",
     ],
