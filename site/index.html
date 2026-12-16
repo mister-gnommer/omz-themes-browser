@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oh My Zsh theme browser</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Oh My Zsh theme browser</h1>
+    <p>Narrow the bundled themes down by what the prompt shows. Each filter can require a feature, exclude it, or ignore it.</p>
+  </header>
+  <div class="layout">
+    <form id="filters" class="filters" autocomplete="off" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Filters</h2>
+      <button type="button" id="reset" class="reset">Reset filters</button>
+      <p class="note">A feature counts as shown if the theme ever shows it, for example only over SSH, only as root, or only with an optional theme setting.</p>
+      <div id="groups"></div>
+    </form>
+    <main class="results">
+      <h2 id="results-heading" tabindex="-1">Themes</h2>
+      <p id="count" class="count" aria-live="polite"></p>
+      <div id="error" class="error" role="alert"></div>
+      <div id="empty" class="empty" hidden>
+        <p>No theme matches these filters.</p>
+        <button type="button" id="empty-reset" class="reset">Reset filters</button>
+      </div>
+      <ul id="themes" class="themes"></ul>
+    </main>
+  </div>
+  <footer id="footer" class="site-footer"></footer>
+</body>
+</html>

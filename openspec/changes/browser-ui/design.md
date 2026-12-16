@@ -26,7 +26,7 @@ The page is one list of 142 entries and 15 controls. Plain DOM code handles that
 
 ### Compile with `tsc`, keep `.ts` import paths
 Browser sources live in `site/src/` and import each other with `.ts` extensions, so Node runs their tests directly. `site/tsconfig.json` stands alone and doesn't extend the root config, because the root sets `noEmit`. Its settings:
-- `lib: ["esnext", "dom"]`
+- `lib: ["esnext", "dom", "dom.iterable"]`
 - `types: []`, so Node globals stay out
 - `rootDir: "src"` and `outDir: "../dist"`, so `main.ts` compiles to `dist/main.js`
 - `module: "esnext"`
@@ -148,7 +148,7 @@ After `typecheck` and `test`, which already cover the site, CI runs `npm run sit
    - Read the note above the filters, the one next to the light and dark filters, and the footer, and open its `NOTICE` and `LICENSE` links. Expect:
      - the "true if ever shown" rule explained
      - Tango and 3:1 named
-     - the Oh My Zsh copyright, and both files opening
+     - the copyright clearly labelled as Oh My Zsh's, the "not affiliated" statement naming the author, and both files opening
    - Then delete `dist/themes.json` and reload. Expect an error message, not an empty list.
 6. **Keyboard and screen reader.** Without a mouse, tab through the filters, change a few with the arrow keys, empty the list, and reset from the empty state. If you have one, repeat with a screen reader.
    - Expect a visible focus outline at every step, focus on the results heading after the reset, and the count changes announced.
