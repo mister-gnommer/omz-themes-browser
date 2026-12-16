@@ -26,7 +26,7 @@ The page is one list of 142 entries and 15 controls. Plain DOM code handles that
 
 ### Compile with `tsc`, keep `.ts` import paths
 Browser sources live in `site/src/` and import each other with `.ts` extensions, so Node runs their tests directly. `site/tsconfig.json` stands alone and doesn't extend the root config, because the root sets `noEmit`. Its settings:
-- `lib: ["esnext", "dom"]`
+- `lib: ["esnext", "dom", "dom.iterable"]`
 - `types: []`, so Node globals stay out
 - `rootDir: "src"` and `outDir: "../dist"`, so `main.ts` compiles to `dist/main.js`
 - `module: "esnext"`
