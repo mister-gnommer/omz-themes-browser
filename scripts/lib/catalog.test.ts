@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildCatalog, catalogCheckError, copyrightLine, type CatalogInput } from "./catalog.ts";
 import { REFERENCE_PALETTE } from "./legibility.ts";
+import { checkVariants } from "./light-variants.ts";
 import { validRecord } from "./test-helpers.ts";
 
 function input(records = [validRecord("zeta", "x", { user: true }), validRecord("alpha", "y")]): CatalogInput {
@@ -45,4 +46,13 @@ test("check mode fails on a changed fact, a missing catalog, or a pending repin"
 test("copyright line is read from the license text", () => {
   assert.equal(copyrightLine("MIT License\n\nCopyright (c) 2009 A\n\nPermission..."), "Copyright (c) 2009 A");
   assert.throws(() => copyrightLine("no notice"));
+});
+
+test("light settings are independent of contrast and must reference current themes", () => {
+  const names = ["agnoster", "blinks", "plain"];
+  checkVariants(names);
+  assert.throws(() => checkVariants(names.slice(1)), /agnoster/);
+  const { themes } = JSON.parse(buildCatalog(input(names.map((name) => validRecord(name, "")))));
+  assert.deepEqual(themes.map(({ tags }: { tags: Record<string, boolean> }) =>
+    [tags["light-variant"], tags["light-friendly"]]), [[true, true], [true, true], [false, true]]);
 });

@@ -1,5 +1,6 @@
 import { TAGS, type FactsRecord } from "./facts.ts";
 import { THRESHOLD, verdicts, type Palette } from "./legibility.ts";
+import { lightVariants } from "./light-variants.ts";
 
 export type CatalogInput = {
   repo: string;
@@ -52,6 +53,7 @@ export function buildCatalog(input: CatalogInput): string {
       tags["nerd-font"] = r["nerd-font"];
       tags["light-friendly"] = light;
       tags["dark-friendly"] = dark;
+      tags["light-variant"] = lightVariants.has(r.theme);
       return { name: r.theme, source: `${input.repo}/blob/${input.commit}/themes/${r.theme}.zsh-theme`, tags };
     });
 
