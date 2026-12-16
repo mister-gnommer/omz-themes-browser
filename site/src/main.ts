@@ -100,17 +100,21 @@ function renderEntry(view: EntryView): HTMLLIElement {
  */
 function renderFooter(footer: HTMLElement, catalog: Catalog): void {
   const view = footerView(catalog);
-  const text = make("p");
-  text.append(
-    `Theme data from Oh My Zsh at commit `,
+  const source = make("p");
+  source.append(
+    "Theme data is derived from the themes bundled with Oh My Zsh at commit ",
     link(view.commitUrl, view.commitLabel),
-    `. ${view.copyright}. ${view.license} license, see `,
+    `. Oh My Zsh is ${view.copyright}, released under the ${view.license} license; see `,
     link(view.noticeHref, "NOTICE"),
-    `. This site: `,
+    ".",
+  );
+  const site = make("p");
+  site.append(
+    "This browser is an independent project, not affiliated with Oh My Zsh. Its code is MIT-licensed; see ",
     link(view.licenseHref, "LICENSE"),
     ".",
   );
-  footer.append(text);
+  footer.append(source, site);
 }
 
 /**
