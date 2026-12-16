@@ -1,0 +1,13 @@
+FROM docker.io/library/debian@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    xterm=379-1 xvfb=2:21.1.7-3+deb12u13 xdotool=1:3.20160805.1-5 \
+    imagemagick=8:6.9.11.60+dfsg-1.6+deb12u16 zsh=5.9-4+b15 git=1:2.39.5-0+deb12u3 bc=1.07.1-3+b1 \
+    libfaketime=0.9.10-2.1 fonts-noto-color-emoji=2.042-0+deb12u1 xfonts-base=1:1.0.5+nmu1 \
+    && mkdir -m 1777 /tmp/.X11-unix && useradd -m alex && ln -s /usr/lib/*/faketime/libfaketime.so.1 /opt/clock.so
+COPY font.ttf /usr/local/share/fonts/
+COPY omz /opt/omz
+COPY capture.sh session.zsh /opt/
+ENV HOME=/home/alex LANG=C.UTF-8 TZ=UTC USER=alex DISPLAY=:99
+WORKDIR /home/alex
+USER alex
+ENTRYPOINT ["timeout", "20", "/bin/bash", "/opt/capture.sh"]
