@@ -72,4 +72,4 @@
 
 ## 6. Integration
 
-- [ ] 6.1 Run `npm run fetch` (needs network), then `typecheck`, `test`, `validate`, `lint-facts`, `build --check` and `site:build`. Verify all pass, and `openspec validate browser-ui --strict` passes.
+- [x] 6.1 Run `npm run fetch` (needs network), then `typecheck`, `test`, `validate`, `lint-facts`, `build --check` and `site:build`. Verify all pass, and `openspec validate browser-ui --strict` passes.
