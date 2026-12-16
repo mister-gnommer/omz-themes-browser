@@ -64,8 +64,8 @@
 
 ## 5. CI and docs
 
-- [ ] 5.1 Add `npm run site:build` to `.github/workflows/ci.yml` after `test`. Verify the workflow YAML parses and the step runs locally.
-- [ ] 5.2 Add a "Browse locally" section to `README.md`. Leave the existing TODO section untouched. Verify by running the documented commands as written. The section covers:
+- [x] 5.1 Add `npm run site:build` to `.github/workflows/ci.yml` after `test`. Verify the workflow YAML parses and the step runs locally.
+- [x] 5.2 Add a "Browse locally" section to `README.md`. Leave the existing TODO section untouched. Verify by running the documented commands as written. The section covers:
   - `site:build` and `site:serve`
   - that `site:build` is separate from the catalog `build`
   - that opening the file from disk doesn't work

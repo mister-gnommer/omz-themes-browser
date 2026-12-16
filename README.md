@@ -2,7 +2,17 @@
 
 Web-based browser for picking [Oh My Zsh themes](https://github.com/ohmyzsh/ohmyzsh/wiki/Themes) by filters such as two-line prompt, git info, or user info.
 
-The browser UI is not built yet. What exists is the theme catalog it will filter on: [`data/themes.json`](data/themes.json) lists every theme bundled with a pinned Oh My Zsh commit. Each theme has boolean tags (what the prompt shows, its layout, Nerd Font use, light/dark-background legibility).
+The page filters the theme catalog [`data/themes.json`](data/themes.json), which lists every theme bundled with a pinned Oh My Zsh commit. Each theme has boolean tags (what the prompt shows, its layout, Nerd Font use, light/dark-background legibility), and each filter can require a tag, exclude it, or ignore it.
+
+## Browse locally
+
+```sh
+npm ci
+npm run site:build   # compile the page into dist/ (separate from the catalog `build`)
+npm run site:serve   # serve dist/ at http://127.0.0.1:8080/ (PORT to change)
+```
+
+Opening `dist/index.html` straight from disk doesn't work: browsers block loading the catalog over `file://`.
 
 ## Setup
 

@@ -21,6 +21,7 @@ jobs:
       - run: npm run fetch
       - run: npm run typecheck
       - run: npm test
+      - run: npm run site:build
       - run: npm run validate
       - run: npm run lint-facts
       - run: npm run build -- --check
