@@ -28,6 +28,9 @@ function stringAt(record: Record<string, unknown>, key: string): string | null {
   return typeof value === "string" ? value : null;
 }
 
+/**
+ * Orders themes by name ignoring case; names equal except for case fall back to code-unit order.
+ */
 function byName(a: Theme, b: Theme): number {
   const left = a.name.toLowerCase();
   const right = b.name.toLowerCase();

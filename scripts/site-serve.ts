@@ -5,6 +5,10 @@ import { DIST_DIR } from "./lib/paths.ts";
 import { contentType, resolveRequest } from "./lib/site-serve.ts";
 
 const port = Number(process.env.PORT ?? 8080);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error(`PORT must be a number from 1 to 65535, got "${process.env.PORT}"`);
+  process.exit(1);
+}
 
 const server = createServer(async (request, response) => {
   const file = resolveRequest(DIST_DIR, request.url ?? "/");
@@ -18,6 +22,12 @@ const server = createServer(async (request, response) => {
   } catch {
     response.writeHead(404).end("not found");
   }
+});
+
+server.on("error", (err: NodeJS.ErrnoException) => {
+  const reason = err.code === "EADDRINUSE" ? `port ${port} is already in use; set PORT to another port` : err.message;
+  console.error(`can't serve: ${reason}`);
+  process.exit(1);
 });
 
 server.listen(port, "127.0.0.1", () => {

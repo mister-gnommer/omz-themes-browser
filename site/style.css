@@ -91,6 +91,11 @@ code {
   padding: 0.75rem;
 }
 
+.filters h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
 .note {
   font-size: 0.85rem;
   color: var(--muted);

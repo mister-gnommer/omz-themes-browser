@@ -1,5 +1,8 @@
 export const WIKI_THEMES_URL = "https://github.com/ohmyzsh/ohmyzsh/wiki/Themes";
 
+/**
+ * Returns the anchor GitHub derives from a heading, before collision suffixes.
+ */
 function slug(name: string): string {
   return name.toLowerCase().replace(/[^\p{L}\p{N}_-]/gu, "");
 }

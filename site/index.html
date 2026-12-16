@@ -13,7 +13,8 @@
     <p>Narrow the bundled themes down by what the prompt shows. Each filter can require a feature, exclude it, or ignore it.</p>
   </header>
   <div class="layout">
-    <form id="filters" class="filters" autocomplete="off" aria-label="Filters">
+    <form id="filters" class="filters" autocomplete="off" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Filters</h2>
       <button type="button" id="reset" class="reset">Reset filters</button>
       <p class="note">A feature counts as shown if the theme ever shows it, for example only over SSH, only as root, or only with an optional theme setting.</p>
       <div id="groups"></div>

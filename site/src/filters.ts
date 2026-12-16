@@ -28,6 +28,10 @@ export function matches(tags: Record<string, boolean>, filters: Filters): boolea
   });
 }
 
+/**
+ * Collects the known fact names listed under one query parameter, across repeats of the
+ * parameter and its comma-separated values. Unknown names are dropped.
+ */
 function namesIn(params: URLSearchParams, param: string): Set<string> {
   const known = new Set(FACT_KEYS);
   return new Set(

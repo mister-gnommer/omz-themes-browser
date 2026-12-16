@@ -39,6 +39,9 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", tex
   return element;
 }
 
+/**
+ * Creates a link with the given text.
+ */
 function link(href: string, text: string): HTMLAnchorElement {
   const anchor = make("a", "", text);
   anchor.href = href;
