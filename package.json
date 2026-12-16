@@ -17,8 +17,8 @@
     "validate": "node scripts/validate.ts",
     "build": "node scripts/build.ts",
     "palette-report": "node scripts/palette-report.ts",
-    "typecheck": "tsc",
-    "test": "node --test \"scripts/**/*.test.ts\""
+    "typecheck": "tsc && tsc -p site --noEmit",
+    "test": "node --test \"scripts/**/*.test.ts\" \"site/**/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "26.6.12",
