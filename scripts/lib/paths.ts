@@ -15,3 +15,5 @@ export const CACHE_DIR = join(ROOT, ".cache", "omz");
 export function treeDir(commit: string, cacheDir: string = CACHE_DIR): string {
   return join(cacheDir, commit);
 }
+export const SITE_DIR = join(ROOT, "site");
+export const DIST_DIR = join(ROOT, "dist");
