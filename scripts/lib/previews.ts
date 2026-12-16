@@ -132,7 +132,8 @@ function publish(dir: string, changes: Map<string, Buffer | null>): void {
 export async function previews(dir: string, plan: Manifest, option: string, render: Render): Promise<void> {
   const path = join(dir, "manifest.json");
   const original = existsSync(path) ? readFileSync(path, "utf8") : "";
-  const current: Manifest = JSON.parse(original || "{}");
+  const previous: Manifest = JSON.parse(original || "{}");
+  const current = { ...previous };
   const single = option !== "" && option !== "--all" && option !== "--check";
   if (single && !Object.hasOwn(plan, option)) {
     throw new Error("Unknown theme: " + option);
@@ -178,7 +179,14 @@ export async function previews(dir: string, plan: Manifest, option: string, rend
       }
     }
   }));
-  if (!errors.length) {
+  if (errors.length) {
+    // Pruning waits for a successful run. Retain ownership of modes still on disk.
+    for (const [name, entry] of Object.entries(current)) {
+      if (entry !== previous[name]) {
+        current[name] = { ...entry, files: { ...previous[name]?.files, ...entry.files } };
+      }
+    }
+  } else {
     for (const path of extra) {
       if (single && !path.startsWith(option + "/")) {
         continue;

@@ -101,6 +101,29 @@ for (const failingFile of ["blinks/light.png", "manifest.json"]) {
   });
 }
 
+test("retry after a partial refresh prunes a retired light variant", async () => {
+  const dir = tempDir();
+  await previews(dir, plan(), "", render);
+  const variant = join(dir, "blinks/light-variant.png");
+  const next = plan();
+  assert.ok(next.blinks && next.emotty);
+  delete next.blinks.files["light-variant.png"];
+  next.blinks.setting = null;
+  next.emotty.input = "changed";
+
+  await assert.rejects(previews(dir, next, "", async (name, mode) => {
+    if (name === "emotty") {
+      throw new Error("timeout");
+    }
+    return render(name, mode);
+  }), /failed/);
+  assert.ok(existsSync(variant));
+
+  await previews(dir, next, "", render);
+  assert.equal(existsSync(variant), false);
+  await previews(dir, next, "--check", render);
+});
+
 test("check reports damaged, missing, stale and extra assets without repairing them", async () => {
   const dir = tempDir();
   await previews(dir, plan(), "", render);
