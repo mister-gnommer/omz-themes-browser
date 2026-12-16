@@ -11,15 +11,10 @@ export type EntryView = {
   zshrc: string;
 };
 
-export type FooterView = {
-  copyright: string;
-  license: string;
-  commitUrl: string;
-  /** Abbreviated commit, for link text. */
-  commitLabel: string;
-  noticeHref: string;
-  licenseHref: string;
-};
+export type Link = { href: string; text: string };
+
+/** A footer paragraph: plain text interleaved with links. */
+export type Paragraph = (string | Link)[];
 
 /**
  * Returns the result count line, e.g. "12 of 142 themes".
@@ -52,15 +47,24 @@ export function paletteNote(catalog: Catalog): string {
 }
 
 /**
- * Builds the attribution footer's content.
+ * Builds the footer's paragraphs: first the Oh My Zsh credit, with its copyright introduced as
+ * Oh My Zsh's, then a separate statement that this site is independent and has its own license,
+ * so the credit can't be read as authorship of the site.
  */
-export function footerView(catalog: Catalog): FooterView {
-  return {
-    copyright: catalog.copyright,
-    license: catalog.license,
-    commitUrl: `${catalog.repo}/tree/${catalog.commit}`,
-    commitLabel: catalog.commit.slice(0, 7),
-    noticeHref: "NOTICE",
-    licenseHref: "LICENSE",
-  };
+export function footerParagraphs(catalog: Catalog): Paragraph[] {
+  const commit = { href: `${catalog.repo}/tree/${catalog.commit}`, text: catalog.commit.slice(0, 7) };
+  return [
+    [
+      "Theme data is derived from the themes bundled with Oh My Zsh at commit ",
+      commit,
+      `. Oh My Zsh is ${catalog.copyright}, released under the ${catalog.license} license; see `,
+      { href: "NOTICE", text: "NOTICE" },
+      ".",
+    ],
+    [
+      "This browser is an independent project, not affiliated with Oh My Zsh. Its code is MIT-licensed; see ",
+      { href: "LICENSE", text: "LICENSE" },
+      ".",
+    ],
+  ];
 }

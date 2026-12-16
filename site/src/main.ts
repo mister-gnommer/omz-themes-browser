@@ -1,7 +1,7 @@
 import { readCatalog, type Catalog } from "./catalog.ts";
 import { FACTS, FACT_KEYS } from "./facts.ts";
 import { emptyFilters, matches, parseFilters, serializeFilters, type Filters, type Mode } from "./filters.ts";
-import { countText, entryViews, footerView, paletteNote, type EntryView } from "./view.ts";
+import { countText, entryViews, footerParagraphs, paletteNote, type EntryView } from "./view.ts";
 
 const CHOICES: readonly { mode: Mode; label: string }[] = [
   { mode: "show", label: "Show" },
@@ -99,22 +99,11 @@ function renderEntry(view: EntryView): HTMLLIElement {
  * Renders the attribution footer.
  */
 function renderFooter(footer: HTMLElement, catalog: Catalog): void {
-  const view = footerView(catalog);
-  const source = make("p");
-  source.append(
-    "Theme data is derived from the themes bundled with Oh My Zsh at commit ",
-    link(view.commitUrl, view.commitLabel),
-    `. Oh My Zsh is ${view.copyright}, released under the ${view.license} license; see `,
-    link(view.noticeHref, "NOTICE"),
-    ".",
-  );
-  const site = make("p");
-  site.append(
-    "This browser is an independent project, not affiliated with Oh My Zsh. Its code is MIT-licensed; see ",
-    link(view.licenseHref, "LICENSE"),
-    ".",
-  );
-  footer.append(source, site);
+  for (const paragraph of footerParagraphs(catalog)) {
+    const text = make("p");
+    text.append(...paragraph.map((part) => (typeof part === "string" ? part : link(part.href, part.text))));
+    footer.append(text);
+  }
 }
 
 /**
