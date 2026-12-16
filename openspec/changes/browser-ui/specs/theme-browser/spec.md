@@ -110,7 +110,7 @@ Each filter SHALL have a human-readable label and a one-line description of what
 - **THEN** the note next to the light and dark filters names the Tango palette and a 3:1 contrast ratio
 
 ### Requirement: Attribution
-The page SHALL credit Oh My Zsh as the source of the theme data. It SHALL show the copyright line and license from the catalog, link to the pinned commit, and link to the project's `NOTICE` and `LICENSE` files, which ship with the site. The Oh My Zsh copyright SHALL be presented as Oh My Zsh's, separate from the site's own license, and the page SHALL state that it is not affiliated with Oh My Zsh.
+The page SHALL credit Oh My Zsh as the source of the theme data. It SHALL show the copyright line and license from the catalog, link to the pinned commit, and link to the project's `NOTICE` and `LICENSE` files, which ship with the site. The Oh My Zsh copyright SHALL be presented as Oh My Zsh's, separate from the site's own license, and the page SHALL state that it is not affiliated with Oh My Zsh. The page SHALL name the site's author, without a copyright notice.
 
 #### Scenario: Footer credit
 - **WHEN** a visitor views the page
@@ -118,7 +118,7 @@ The page SHALL credit Oh My Zsh as the source of the theme data. It SHALL show t
 
 #### Scenario: Credit is not read as authorship
 - **WHEN** a visitor reads the footer
-- **THEN** the copyright line is introduced as belonging to Oh My Zsh, and a separate statement says the browser is an independent project, not affiliated with Oh My Zsh, with its own MIT license
+- **THEN** the copyright line is introduced as belonging to Oh My Zsh, and a separate statement says the browser is an independent project by its named author, not affiliated with Oh My Zsh, with its own MIT license and no copyright notice of its own
 
 ### Requirement: Keyboard and screen reader access
 Every filter and control SHALL be operable with the keyboard alone, with a visible focus indicator. Each filter's three states SHALL be exposed to assistive technology as one labelled choice. Filtered-out themes SHALL be hidden from assistive technology as well as visually. Error messages SHALL be announced when they appear.

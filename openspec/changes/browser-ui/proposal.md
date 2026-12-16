@@ -12,7 +12,7 @@
 - The filter state lives in the URL, so a filtered view can be bookmarked or shared.
 - Each theme shows its name, the facts that are true for it, the `ZSH_THEME="…"` line to paste into `.zshrc`, a link to its source at the pinned commit, and a link to its section of the Oh My Zsh wiki, which has screenshots.
 - Each filter has a short explanation. The page states the two assumptions behind the data: a tag is true if the prompt ever shows it, and light and dark verdicts assume the Tango palette.
-- A footer credits Oh My Zsh, with its copyright line, license and the pinned commit. The site ships the project's `NOTICE` and `LICENSE` and links to them, and it says it is not affiliated with Oh My Zsh.
+- A footer credits Oh My Zsh, with its copyright line, license and the pinned commit. The site ships the project's `NOTICE` and `LICENSE` and links to them, and it says it is not affiliated with Oh My Zsh. It names the site's author, without a copyright notice.
 - A build script produces a deployable `dist/` folder. A local serve script previews it. CI builds the site and runs its tests.
 
 Out of scope: screenshots or rendered prompt previews (a possible later change), deploying or publishing the site, third-party themes, search by name, sorting other than by name, and changes to the catalog or its facts.
