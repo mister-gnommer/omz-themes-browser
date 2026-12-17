@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { buildCatalog, catalogCheckError, copyrightLine } from "./lib/catalog.ts";
 import { readFacts } from "./lib/facts.ts";
 import { REFERENCE_PALETTE } from "./lib/legibility.ts";
+import { checkVariants } from "./lib/light-variants.ts";
 import { CATALOG_FILE, treeDir } from "./lib/paths.ts";
 import { activeCommit, readSource, themeSet } from "./lib/source.ts";
 import { validateAll } from "./lib/validate.ts";
@@ -18,12 +19,14 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+const themes = themeSet(tree, source);
+checkVariants(themes);
 const catalog = buildCatalog({
   repo: source.repo,
   commit,
   copyright: copyrightLine(readFileSync(join(tree, "LICENSE.txt"), "utf8")),
   palette: REFERENCE_PALETTE,
-  records: themeSet(tree, source).map((theme) => readFacts(theme)),
+  records: themes.map((theme) => readFacts(theme)),
 });
 
 if (check) {

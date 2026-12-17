@@ -16,6 +16,7 @@
     "detect-changes": "node scripts/detect-changes.ts",
     "validate": "node scripts/validate.ts",
     "build": "node scripts/build.ts",
+    "previews": "node scripts/previews.ts",
     "site:build": "node scripts/site-build.ts",
     "site:serve": "node scripts/site-serve.ts",
     "palette-report": "node scripts/palette-report.ts",

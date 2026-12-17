@@ -8,6 +8,10 @@ This repository does not redistribute Oh My Zsh theme files. Fetched sources
 live only in the gitignored `.cache/` directory. Facts records quote short
 fragments of theme source as evidence.
 
+The PNGs in data/previews/ are original terminal captures of these themes,
+rendered with JetBrains Mono NL Nerd Font Mono and Noto Color Emoji fallback.
+No wiki screenshots or font binaries are included.
+
 Oh My Zsh is distributed under the following license:
 
 ---
