@@ -29,7 +29,7 @@ Center “OMZ themes gallery” above a full-width “Choose your filters” dis
 
 Keep chip focus for multiple selections and announce additions. On desktop, scroll only the sidebar to reveal the new row before measuring animation endpoints. On phones, keep a “Jump to selected filters” link visible in the picker when the panel is offscreen. Activating it reveals and focuses the new row without selecting an answer.
 
-On row removal focus a neighboring row or the picker toggle. Animate an inert, assistive-technology-hidden label copy between measured positions so DOM focus and state never depend on animation completion. Skip travel when either endpoint is hidden or offscreen, or motion is reduced. Remove copies on completion or cancellation.
+On removal, focus a visible neighboring row or the picker toggle immediately. On addition, reserve space for the row and animate an inert, assistive-technology-hidden label copy to it. Reveal the row on arrival or cancellation if it still exists. Only an explicit jump to an arriving row waits for that reveal before moving focus. Skip travel when either endpoint is hidden or offscreen, or motion is reduced. Remove copies on completion or cancellation.
 
 Use warm neutral surfaces, subtle borders, rounded corners, a single accent and monospace names. Target two columns on typical desktops, three on wide screens and one on phones. Use available width to avoid cramped tiles. Start site colors from the system preference and allow a page-local override. Keep the separate Preview background control at Both initially.
 
@@ -37,11 +37,11 @@ Use warm neutral surfaces, subtle borders, rounded corners, a single accent and 
 
 Copy `data/previews/` into the output as `previews/`. Serve PNGs as image/png. Resolve paths relative to the compiled module, encoding each case-sensitive name as one segment. Use the catalog’s `light-variant` flag to offer `light-variant.png`. Read only the setting label from the manifest. If the manifest or setting is unavailable, show “Setting unavailable” and keep both light captures selectable.
 
-Build tiles once in full catalog order to preserve wiki anchors. Update visibility in place. Use lazy images with reserved space and proportional fit to avoid cropping variable-height sessions. Only assign sources for requested modes. Swap the light slot in place and retain that tile's choice when temporarily hidden. Use one labelled native dialog with a viewport fit and scrollable full-size option for fine detail. Restore trigger focus on close.
+Build tiles once in full catalog order to preserve wiki anchors. Update visibility in place. Use lazy images with reserved space and proportional fit to avoid cropping variable-height sessions. Only assign sources for requested modes. Swap the light slot in place and retain that tile's choice when temporarily hidden. Use one labelled native dialog with a viewport fit and scrollable full-size option for fine detail. Restore trigger focus on close unless the tile has disappeared, in which case focus the first visible star or the results heading.
 
 ### Local actions
 
-Combine the existing predicate with trimmed name matching and membership of a favorites set. Save exact names in a project-specific local storage key. Ignore malformed data and stale names. Catch read and write failures and report session-only behavior. When unstarring hides the focused tile, move focus to a remaining star or the results heading.
+Combine the existing predicate with trimmed name matching and membership of a favorites set. Store a separate choice per exact theme name so tabs cannot overwrite unrelated stars. Use the original saved list only for names without an explicit choice. Refresh stars and results on storage changes without sharing search or filter state. Ignore malformed data and stale names. Catch read and write failures and report session-only behavior. When unstarring hides the focused tile, move focus to a remaining star or the results heading.
 
 Keep Source, Wiki and Copy directly available. Use a native Details disclosure for true facts and the existing setup line. Copy that line alone, independently of preview settings. Announce success or reveal the selectable line with failure guidance.
 
@@ -53,7 +53,7 @@ Keep Source, Wiki and Copy directly available. Use a native Details disclosure f
 
 ## Migration Plan
 
-Rebuild and replace the static output together. Existing fact links carry over. Roll back by restoring the previous build, which ignores the new local favorites key.
+Rebuild and replace the static output together. Existing fact links carry over. Roll back by restoring the previous build, which ignores the per-theme favorite keys.
 
 ## Manual verification
 

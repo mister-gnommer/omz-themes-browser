@@ -14,6 +14,30 @@ npm run site:serve   # serve dist/ at http://127.0.0.1:8080/ (PORT to change)
 
 Opening `dist/index.html` straight from disk doesn't work: browsers block loading the catalog over `file://`.
 
+Open **Choose your filters** and select features to add them to the panel.
+Each starts neutral. Choose **Yes** to require it or **No** to exclude it.
+Remove a row to clear its answer. On phones, **Jump to selected filters** takes
+you to the latest addition.
+
+Only answered filters are shared. For example,
+`http://127.0.0.1:8080/?show=git-status&hide=time` opens with Git status
+set to Yes and Clock set to No.
+
+Search by part of a name and use the star to save favorites in this browser.
+Stars sync across tabs that share browser storage. Each tab keeps its own search and filters.
+**Favorites only** combines with search and the selected filters. **Reset filters**
+clears all three constraints and the selected rows, keeping stars and display choices.
+Reloading restores saved stars and the answers in the URL. If storage is blocked,
+stars last only until reload.
+
+**Preview background** starts with dark above light. Pick either alone or
+select **Both**. The header button changes the page colors independently.
+Use **Configured light** on supported themes to compare light settings.
+Open any image to enlarge it, choose **Full size** to inspect details and
+press Escape to return. **Details** lists the theme's features and setup line.
+**Copy** copies just the `ZSH_THEME` line for `.zshrc`, even when previewing
+a configured variant. If clipboard access fails, copy the displayed line manually.
+
 ## Setup
 
 Requires Node ≥ 24 (see `.nvmrc`).
@@ -58,7 +82,6 @@ Keep `data/previews/manifest.json` and the PNGs together in Git. Each theme has
 `dark.png` and `light.png` with default settings. A true `light-variant` tag
 adds `light-variant.png` with the setting recorded in the manifest. This is
 independent of the contrast verdict. Both light captures use the same Tango palette.
-The browser does not yet display previews.
 
 The session shows `ls`, `cd projects/atlas` and `false` in an 80-column XTerm.
 Only emotty loads plugins (emoji and emotty). To review a repin, extract

@@ -85,3 +85,23 @@ export function serializeFilters(filters: Filters, search: string): string {
   }
   return parts.length === 0 ? "" : `?${parts.join("&")}`;
 }
+
+/** A selected fact can still be unanswered, so membership is independent of matching. */
+export function filterPanel(search: string) {
+  const modes = parseFilters(search);
+  const selected = new Set(FACT_KEYS.filter(key => modes[key] !== "any"));
+
+  function remove(key: string): void {
+    selected.delete(key);
+    modes[key] = "any";
+  }
+
+  return {
+    modes,
+    selected,
+    remove,
+    reset() {
+      selected.forEach(remove);
+    },
+  };
+}

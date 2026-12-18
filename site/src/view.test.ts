@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { readCatalog, type Catalog } from "./catalog.ts";
-import { countText, entryViews, footerParagraphs, paletteNote } from "./view.ts";
+import { countText, entryViews, footerParagraphs, paletteNote, settingLabel } from "./view.ts";
 
 function realCatalog(): Catalog {
   const result = readCatalog(JSON.parse(readFileSync(new URL("../../data/themes.json", import.meta.url), "utf8")));
@@ -44,4 +44,19 @@ test("footer credits Oh My Zsh separately from the site, names its author and li
     "https://github.com/mister-gnommer",
     "LICENSE",
   ]);
+});
+
+test("preview paths and variant eligibility need only the catalog", () => {
+  const views = entryViews(realCatalog());
+  assert.equal(views.find(v => v.name === "Soliah")?.preview, "previews/Soliah/");
+  assert.equal(views.find(v => v.name === "wezm+")?.preview, "previews/wezm%2B/");
+  assert.deepEqual(views.filter(v => v.variant).map(v => v.name), ["agnoster", "blinks"]);
+});
+
+test("configured preview labels tolerate pending, incomplete and malformed metadata", () => {
+  const manifest = { agnoster: { setting: "SOLARIZED_THEME=light" } };
+  assert.equal(settingLabel(null, "agnoster"), "Setting unavailable");
+  assert.equal(settingLabel(manifest, "agnoster"), "SOLARIZED_THEME=light");
+  assert.equal(settingLabel(manifest, "blinks"), "Setting unavailable");
+  assert.equal(settingLabel({ blinks: { setting: " " } }, "blinks"), "Setting unavailable");
 });

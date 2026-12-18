@@ -1,106 +1,18 @@
 import { readCatalog, type Catalog } from "./catalog.ts";
-import { FACTS, FACT_KEYS } from "./facts.ts";
-import { emptyFilters, matches, parseFilters, serializeFilters, type Filters, type Mode } from "./filters.ts";
-import { countText, entryViews, footerParagraphs, paletteNote, type EntryView } from "./view.ts";
+import { filterPanel, matches, serializeFilters } from "./filters.ts";
+import { countText, entryViews, footerParagraphs, paletteNote } from "./view.ts";
+import { byId, icon, link, make, starPath } from "./dom.ts";
+import { setupPicker } from "./picker.ts";
+import { focusRemainingTheme, renderTile, setupPreviews } from "./gallery.ts";
+import { affectsFavorites, readFavorites, saveFavorite } from "./favorites.ts";
 
-const CHOICES: readonly { mode: Mode; label: string }[] = [
-  { mode: "show", label: "Show" },
-  { mode: "any", label: "Any" },
-  { mode: "hide", label: "Hide" },
-];
-
-// Radio groups are named <prefix><fact key>, so a radio's name tells which fact it sets.
-const RADIO_PREFIX = "f-";
-
-type Row = { item: HTMLLIElement; tags: Record<string, boolean> };
-
-/**
- * Returns the page element with this id; the ids are fixed in index.html.
- */
-function byId(id: string): HTMLElement {
-  const found = document.getElementById(id);
-  if (found === null) {
-    throw new Error(`index.html has no #${id}`);
-  }
-  return found;
+async function load(path: string): Promise<unknown> {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
 }
 
-/**
- * Creates an element with an optional class and text.
- */
-function make<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text = ""): HTMLElementTagNameMap[K] {
-  const element = document.createElement(tag);
-  if (className !== "") {
-    element.className = className;
-  }
-  if (text !== "") {
-    element.textContent = text;
-  }
-  return element;
-}
-
-/**
- * Creates a link with the given text.
- */
-function link(href: string, text: string): HTMLAnchorElement {
-  const anchor = make("a", "", text);
-  anchor.href = href;
-  return anchor;
-}
-
-/**
- * Renders one fieldset per fact, grouped, with the palette note under the background group.
- */
-function renderFilters(container: HTMLElement, catalog: Catalog): void {
-  const groups = [...new Set(FACTS.map((f) => f.group))];
-  for (const group of groups) {
-    const section = make("div", "group");
-    section.append(make("h3", "", group));
-    if (group === "Background") {
-      section.append(make("p", "note", paletteNote(catalog)));
-    }
-    for (const fact of FACTS.filter((f) => f.group === group)) {
-      const fieldset = make("fieldset", "filter");
-      const descriptionId = `d-${fact.key}`;
-      fieldset.setAttribute("aria-describedby", descriptionId);
-      const description = make("p", "description", fact.description);
-      description.id = descriptionId;
-      const choices = make("div", "choices");
-      for (const choice of CHOICES) {
-        const label = make("label");
-        const input = make("input");
-        input.type = "radio";
-        input.name = `${RADIO_PREFIX}${fact.key}`;
-        input.value = choice.mode;
-        label.append(input, choice.label);
-        choices.append(label);
-      }
-      fieldset.append(make("legend", "", fact.label), description, choices);
-      section.append(fieldset);
-    }
-    container.append(section);
-  }
-}
-
-/**
- * Renders one theme entry: name, .zshrc line, true facts and links.
- */
-function renderEntry(view: EntryView): HTMLLIElement {
-  const item = make("li", "theme");
-  const badges = make("ul", "badges");
-  badges.setAttribute("aria-label", "Shows");
-  for (const fact of view.facts) {
-    badges.append(make("li", "", fact));
-  }
-  const links = make("div", "links");
-  links.append(link(view.source, "Source"), link(view.wiki, "Wiki"));
-  item.append(make("h3", "", view.name), make("code", "zshrc", view.zshrc), badges, links);
-  return item;
-}
-
-/**
- * Renders the attribution footer.
- */
+/** Renders the attribution footer. */
 function renderFooter(footer: HTMLElement, catalog: Catalog): void {
   for (const paragraph of footerParagraphs(catalog)) {
     const text = make("p");
@@ -109,101 +21,115 @@ function renderFooter(footer: HTMLElement, catalog: Catalog): void {
   }
 }
 
-/**
- * Reads the mode each fact's radio group is set to.
- */
-function readForm(form: HTMLFormElement): Filters {
-  const filters = emptyFilters();
-  for (const key of FACT_KEYS) {
-    const group = form.elements.namedItem(`${RADIO_PREFIX}${key}`);
-    if (group instanceof RadioNodeList) {
-      const value = CHOICES.find((c) => c.mode === group.value);
-      filters[key] = value?.mode ?? "any";
-    }
-  }
-  return filters;
+function storageWarning(): void {
+  byId("warning").textContent = "Favorites are available on this page but can’t be saved in this browser.";
 }
 
-/**
- * Sets every radio from the filters, overriding whatever state the browser restored.
- */
-function writeForm(form: HTMLFormElement, filters: Filters): void {
-  for (const input of form.querySelectorAll("input[type=radio]")) {
-    if (input instanceof HTMLInputElement) {
-      input.checked = filters[input.name.slice(RADIO_PREFIX.length)] === input.value;
-    }
-  }
-}
-
-/**
- * Loads the catalog and wires the page up, or shows why it can't.
- */
 async function start(): Promise<void> {
-  const form = byId("filters");
-  if (!(form instanceof HTMLFormElement)) {
-    throw new Error("#filters is not a form");
-  }
-  const count = byId("count");
-  const error = byId("error");
-  const empty = byId("empty");
+  const manifest = load("previews/manifest.json").catch(() => null);
+  const catalog = readCatalog(await load("themes.json"));
+  if (typeof catalog === "string") throw new Error(catalog);
+  const panel = filterPanel(location.search);
+  const names = catalog.themes.map(theme => theme.name);
+  let favorites = new Set<string>();
+  let storage: Storage | undefined;
+  const search = document.querySelector<HTMLInputElement>("#search")!;
+  const only = byId("favorites");
+  only.prepend(icon(starPath));
+  search.value = "";
+  let favoritesOnly = false;
   const list = byId("themes");
-  const heading = byId("results-heading");
-
-  let catalog: Catalog | string;
-  try {
-    const response = await fetch(new URL("themes.json", import.meta.url));
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    catalog = readCatalog(await response.json());
-  } catch (err) {
-    catalog = err instanceof Error ? err.message : String(err);
-  }
-  if (typeof catalog === "string") {
-    error.textContent = `Couldn't load the theme catalog (${catalog}).`;
-    form.hidden = true;
-    return;
-  }
-  const loaded = catalog;
-
-  renderFilters(byId("groups"), loaded);
-  const rows: Row[] = entryViews(loaded).map((view, index) => ({
-    item: renderEntry(view),
-    tags: loaded.themes[index]?.tags ?? {},
-  }));
-  list.append(...rows.map((r) => r.item));
-  renderFooter(byId("footer"), loaded);
-
-  const update = (): void => {
-    const filters = readForm(form);
-    let shown = 0;
-    for (const row of rows) {
-      const visible = matches(row.tags, filters);
-      row.item.hidden = !visible;
-      if (visible) {
-        shown++;
+  const rows = entryViews(catalog).map((view, index) => {
+    const { name } = view;
+    const { item, star } = renderTile(view, manifest);
+    star.onclick = () => {
+      if (!favorites.delete(name)) favorites.add(name);
+      try {
+        if (storage) saveFavorite(storage, name, favorites.has(name));
+      } catch {
+        storage = undefined;
+        storageWarning();
       }
+      star.setAttribute("aria-pressed", String(favorites.has(name)));
+      updateAfterStarChange(item);
+    };
+    list.append(item);
+    return { item, star, theme: catalog.themes[index]! };
+  });
+
+  function refreshFavorites(): void {
+    try {
+      storage = localStorage;
+      favorites = readFavorites(storage, names);
+    } catch {
+      storage = undefined;
+      storageWarning();
     }
-    count.textContent = countText(shown, rows.length);
-    empty.hidden = shown > 0;
-    const search = serializeFilters(filters, location.search);
-    history.replaceState(null, "", `${location.pathname}${search}${location.hash}`);
-  };
-  const reset = (): void => {
-    writeForm(form, emptyFilters());
+    for (const { star, theme } of rows) {
+      star.setAttribute("aria-pressed", String(favorites.has(theme.name)));
+    }
+  }
+  refreshFavorites();
+  window.addEventListener("storage", event => {
+    if (!storage || event.storageArea !== storage || !affectsFavorites(event.key)) return;
+    refreshFavorites();
+    updateAfterStarChange(document.activeElement?.closest(".tile"));
+  });
+
+  function updateAfterStarChange(focused: Element | null | undefined): void {
     update();
-    heading.focus();
+    if (focused instanceof HTMLElement && focused.hidden) {
+      focusRemainingTheme();
+    }
+  }
+
+  function update(): void {
+    const query = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const { item, theme } of rows) {
+      item.hidden = !theme.name.toLowerCase().includes(query) ||
+        (favoritesOnly && !favorites.has(theme.name)) || !matches(theme.tags, panel.modes);
+      if (!item.hidden) shown++;
+    }
+    const count = countText(shown, rows.length);
+    if (byId("count").textContent !== count) byId("count").textContent = count;
+    byId("empty").hidden = shown > 0;
+    only.setAttribute("aria-pressed", String(favoritesOnly));
+  }
+
+  search.oninput = update;
+  only.onclick = () => {
+    favoritesOnly = !favoritesOnly;
+    update();
   };
+  function syncFilters(): void {
+    const query = serializeFilters(panel.modes, location.search);
+    if (query !== location.search) history.replaceState(null, "", location.pathname + query + location.hash);
+    update();
+  }
 
-  form.addEventListener("change", update);
-  form.addEventListener("submit", (event) => event.preventDefault());
-  byId("reset").addEventListener("click", reset);
-  byId("empty-reset").addEventListener("click", reset);
-
-  writeForm(form, parseFilters(location.search));
-  update();
+  byId("palette").textContent = paletteNote(catalog);
+  setupPicker(panel, syncFilters, () => {
+    search.value = "";
+    favoritesOnly = false;
+  });
+  setupPreviews();
+  renderFooter(byId("footer"), catalog);
+  syncFilters();
+  document.querySelector("main")!.hidden = false;
 }
 
-start().catch((err: unknown) => {
-  console.error(err);
+const appearance = byId("appearance");
+function setAppearance(dark: boolean): void {
+  document.documentElement.classList.toggle("dark", dark);
+  appearance.setAttribute("aria-pressed", String(dark));
+  appearance.replaceChildren(icon(dark
+    ? "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+    : "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"));
+}
+setAppearance(matchMedia("(prefers-color-scheme: dark)").matches);
+appearance.onclick = () => setAppearance(!document.documentElement.classList.contains("dark"));
+
+start().catch(error => {
+  byId("error").textContent = `Couldn't load the theme catalog (${error.message}).`;
 });
