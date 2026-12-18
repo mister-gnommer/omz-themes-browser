@@ -23,5 +23,6 @@ test("traversal and malformed paths are refused", () => {
 test("content types cover the site's files", () => {
   assert.match(contentType("index.html"), /text\/html/);
   assert.match(contentType("main.js"), /javascript/);
+  assert.equal(contentType("dark.png"), "image/png");
   assert.match(contentType("NOTICE"), /text\/plain/);
 });

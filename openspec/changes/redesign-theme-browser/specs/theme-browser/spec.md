@@ -47,6 +47,11 @@ The page SHALL match a trimmed, case-insensitive substring of the theme name, al
 - **WHEN** a visitor stars a theme and reloads with storage available
 - **THEN** its star remains selected and all themes matching the URL appear
 
+#### Scenario: Favorites shared across tabs
+- **WHEN** a visitor stars different themes in two open tabs sharing local storage
+- **THEN** both tabs show both stars and retain them after reload
+- **AND** removing one star updates both favorites-only views without changing the other star or either tab's search and filters
+
 #### Scenario: Storage unavailable
 - **WHEN** local storage is blocked
 - **THEN** starring and favorites-only work for the current page and the visitor is informed that changes cannot persist
@@ -79,6 +84,10 @@ Visitors SHALL be able to open each available capture in an enlarged view identi
 #### Scenario: Close after inspection
 - **WHEN** a visitor opens the configured light image and presses Escape
 - **THEN** the same variant remains selected and focus returns to its preview trigger
+
+#### Scenario: Preview tile hidden by another tab
+- **WHEN** another tab removes the previewed theme from Favorites only and the visitor closes the dialog
+- **THEN** focus moves to the first remaining visible star or the results heading if no theme remains
 
 ### Requirement: Copy theme configuration
 Each tile SHALL offer a single action to copy its exact theme selection line and announce the outcome. A failed or unsupported copy SHALL expose selectable text.

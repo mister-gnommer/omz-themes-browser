@@ -21,6 +21,13 @@ test("the build compiles the page and copies the catalog and notices unchanged",
     assert.ok(readFileSync(join(out, built)).equals(readFileSync(original)), built);
   }
 
+  const previews = join(ROOT, "data", "previews");
+  const manifest: Record<string, { files: Record<string, string> }> = JSON.parse(readFileSync(join(previews, "manifest.json"), "utf8"));
+  const images = Object.entries(manifest).flatMap(([name, entry]) => Object.keys(entry.files).map(file => join(name, file)));
+  for (const file of ["manifest.json", ...images]) {
+    assert.deepEqual(readFileSync(join(out, "previews", file)), readFileSync(join(previews, file)), file);
+  }
+
   // Browsers can't load .ts modules, so every relative import must point at emitted .js.
   const imports = readdirSync(out)
     .filter((f) => f.endsWith(".js"))

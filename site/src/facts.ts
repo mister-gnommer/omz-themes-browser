@@ -23,6 +23,7 @@ export const FACTS: readonly FactInfo[] = [
   { key: "nerd-font", label: "Needs Nerd Font", description: "Uses icons that only render with a Nerd Font or a patched font.", group: "Font" },
   { key: "light-friendly", label: "Light background", description: "Every colored part of the prompt stays readable on a light background.", group: "Background" },
   { key: "dark-friendly", label: "Dark background", description: "Every colored part of the prompt stays readable on a dark background.", group: "Background" },
+  { key: "light-variant", label: "Light variant", description: "Offers a setting for light terminals, independent of contrast.", group: "Background" },
 ];
 
 /** Fact keys in display order. */
