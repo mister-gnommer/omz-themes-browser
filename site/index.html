@@ -3,33 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oh My Zsh theme browser</title>
+  <title>OMZ themes gallery · Oh My Zsh</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <h1>Oh My Zsh theme browser</h1>
-    <p>Narrow the bundled themes down by what the prompt shows. Each filter can require a feature, exclude it, or ignore it.</p>
+  <header>
+    <h1><span aria-hidden="true">❯_</span> OMZ themes gallery</h1>
+    <button id="appearance" aria-label="Dark site appearance" title="Dark site appearance"></button>
   </header>
-  <div class="layout">
-    <form id="filters" class="filters" autocomplete="off" aria-labelledby="filters-heading">
-      <h2 id="filters-heading">Filters</h2>
-      <button type="button" id="reset" class="reset">Reset filters</button>
-      <p class="note">A feature counts as shown if the theme ever shows it, for example only over SSH, only as root, or only with an optional theme setting.</p>
+  <div id="error" role="alert"></div>
+  <main hidden>
+    <details id="picker">
+      <summary id="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zM13 14h4v6h-4z"/></svg>Choose your filters</summary>
       <div id="groups"></div>
-    </form>
-    <main class="results">
-      <h2 id="results-heading" tabindex="-1">Themes</h2>
-      <p id="count" class="count" aria-live="polite"></p>
-      <div id="error" class="error" role="alert"></div>
-      <div id="empty" class="empty" hidden>
-        <p>No theme matches these filters.</p>
-        <button type="button" id="empty-reset" class="reset">Reset filters</button>
+      <p>Features count even if they appear only in some situations or with optional settings.</p>
+      <p id="palette"></p>
+      <details><summary>Filter descriptions</summary><dl id="definitions"></dl></details>
+      <a id="jump" href="#rows" hidden>Jump to selected filters ↓</a>
+    </details>
+    <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" placeholder="Search themes…" aria-label="Search themes" autocomplete="off">
+      </label>
+      <button id="favorites" aria-pressed="false">Favorites only</button>
+      <div id="modes" role="group" aria-label="Preview background">
+        <span>Preview background</span>
+        <button aria-pressed="false">Dark</button><button aria-pressed="true">Both</button><button aria-pressed="false">Light</button>
       </div>
-      <ul id="themes" class="themes"></ul>
-    </main>
-  </div>
-  <footer id="footer" class="site-footer"></footer>
+    </div>
+    <div id="warning" role="alert"></div>
+    <div class="layout">
+      <aside>
+        <div class="panel-head">
+          <h2>Selected filters <span id="total"></span></h2>
+          <button id="panel-toggle" aria-label="Selected filters" aria-controls="panel-body" aria-expanded="true"></button>
+        </div>
+        <div id="panel-body">
+          <div id="instructions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>
+            <strong>No filters selected</strong>
+            <p>Use “Choose your filters” above to add filters here.</p>
+          </div>
+          <div id="rows"></div>
+          <p class="note">Shared links include only Yes and No answers.</p>
+        </div>
+      </aside>
+      <section aria-labelledby="results-heading">
+        <div class="results-bar">
+          <h2 id="results-heading" tabindex="-1"><span id="count" aria-live="polite"></span></h2>
+          <button id="reset">↺ Reset filters</button>
+        </div>
+        <div id="empty" hidden>No theme matches these filters. <button id="empty-reset">Reset filters</button></div>
+        <ul id="themes"></ul>
+      </section>
+    </div>
+    <div id="announcement" class="sr" role="status"></div>
+  </main>
+  <dialog aria-labelledby="preview-title">
+    <div class="dialog-bar"><h2 id="preview-title"></h2><button id="zoom">Full size</button><button id="close" autofocus>Close</button></div>
+    <div class="viewport" tabindex="0"><img alt=""></div>
+  </dialog>
+  <footer id="footer"></footer>
 </body>
 </html>

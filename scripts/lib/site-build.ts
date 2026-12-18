@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, copyFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { CATALOG_FILE, ROOT, SITE_DIR } from "./paths.ts";
 
@@ -20,6 +20,7 @@ const COPIED: readonly [string, string][] = [
 export function buildSite(outDir: string): void {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
+  cpSync(join(ROOT, "data", "previews"), join(outDir, "previews"), { recursive: true });
   const tsc = join(ROOT, "node_modules", "typescript", "bin", "tsc");
   execFileSync(process.execPath, [tsc, "-p", SITE_DIR, "--outDir", outDir], { stdio: "inherit" });
   for (const [source, name] of COPIED) {

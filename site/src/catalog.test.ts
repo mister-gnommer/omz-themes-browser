@@ -43,3 +43,10 @@ test("facts the page doesn't know are dropped", () => {
   assert.ok(typeof result !== "string", String(result));
   assert.equal(Object.hasOwn(result.themes[0]?.tags ?? {}, "sparkles"), false);
 });
+
+test("all sixteen facts must be boolean", () => {
+  for (const key of FACT_KEYS) {
+    const invalid = tags({ [key]: 1 });
+    assert.equal(typeof readCatalog(catalog([{ name: "a", source: "s", tags: invalid }])), "string");
+  }
+});

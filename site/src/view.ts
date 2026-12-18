@@ -9,6 +9,8 @@ export type EntryView = {
   source: string;
   wiki: string;
   zshrc: string;
+  preview: string;
+  variant: boolean;
 };
 
 export type Link = { href: string; text: string };
@@ -38,6 +40,8 @@ export function entryViews(catalog: Catalog): EntryView[] {
     // wikiLinks was given every name above, so the lookup always succeeds.
     wiki: wiki.get(theme.name) ?? "",
     zshrc: zshrcLine(theme.name),
+    preview: `previews/${encodeURIComponent(theme.name)}/`,
+    variant: theme.tags["light-variant"] === true,
   }));
 }
 
@@ -72,4 +76,10 @@ export function footerParagraphs(catalog: Catalog): Paragraph[] {
       ".",
     ],
   ];
+}
+
+export function settingLabel(manifest: unknown, name: string): string {
+  const entry = (manifest as Record<string, { setting?: unknown }> | null)?.[name];
+  const value = entry?.setting;
+  return typeof value === "string" && value.trim() ? value : "Setting unavailable";
 }
