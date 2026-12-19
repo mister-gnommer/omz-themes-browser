@@ -140,7 +140,7 @@ Every filter and control SHALL be operable with the keyboard alone, with a visib
 - **THEN** focus moves to another visible row or the picker control
 
 ### Requirement: Self-contained static site
-The site SHALL be static files with no runtime dependencies and no requests to third parties while loading. It SHALL refer to its own files only by relative URLs, so it works when served from a subpath.
+The site SHALL ship all runtime code in its static files, require only a static file host and make no third-party requests while loading. It SHALL refer to its own files only by relative URLs, so it works when served from a subpath.
 
 #### Scenario: Relative URLs only
 - **WHEN** the built page and stylesheet are inspected
@@ -148,18 +148,25 @@ The site SHALL be static files with no runtime dependencies and no requests to t
 
 #### Scenario: No third-party requests
 - **WHEN** the page loads
-- **THEN** every request it makes goes to the site's own origin; links to GitHub are followed only when clicked
+- **THEN** every request it makes goes to the site's own origin and links to GitHub are followed only when clicked
 
 ### Requirement: Site build
-A build command SHALL produce the deployable site from the committed sources, the committed catalog, preview assets and the project's notice files, without network access. CI SHALL run the build and the site's tests.
+A build command SHALL produce the deployable site from the committed sources, the committed catalog, preview assets and the project's notice files, without network access. CI SHALL run the build, the site's unit tests and browser regression tests against the built site under a subpath.
 
 #### Scenario: Build output
-- **WHEN** the build command runs on a clean checkout
+- **WHEN** the build command runs on a clean checkout after dependency installation
 - **THEN** the output folder contains the page, its compiled code, its styles, and copies of `data/themes.json`, `NOTICE` and `LICENSE` identical to the originals
 
 #### Scenario: Preview delivery
 - **WHEN** the built site is served under a subpath
 - **THEN** each catalog theme's default and applicable configured PNGs load from that subpath byte-for-byte identical to the committed files
+
+#### Scenario: Browser regression checks
+- **WHEN** CI tests the production build mounted below the origin root
+- **THEN** CI verifies that the gallery loads its resources from that subpath
+- **AND** choosing Yes for Time lists exactly the themes tagged `time`
+- **AND** opening a preview displays the enlarged capture and pressing Escape dismisses it and returns focus to its trigger
+- **AND** starring a theme with local storage available keeps it starred after reload
 
 ### Requirement: Filter picker and selected panel
 The page SHALL place an expandable grouped picker above the gallery. Each chip SHALL toggle a single row in the selected panel and indicate membership visually and to assistive technology. Adding a row SHALL prompt for Yes or No with neither selected. Removing a row SHALL clear its constraint. Transfers SHALL animate in both directions when both ends are visible and motion is allowed.
