@@ -2,5 +2,5 @@
 import { buildSite } from "./lib/site-build.ts";
 import { DIST_DIR } from "./lib/paths.ts";
 
-buildSite(DIST_DIR);
+await buildSite(DIST_DIR);
 console.log(`built site into ${DIST_DIR}`);

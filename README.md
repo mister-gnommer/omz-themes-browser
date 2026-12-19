@@ -8,9 +8,11 @@ The page filters the theme catalog [`data/themes.json`](data/themes.json), which
 
 ```sh
 npm ci
-npm run site:build   # compile the page into dist/ (separate from the catalog `build`)
+npm run site:build   # bundle the page with Vite into dist/ (separate from the catalog `build`)
 npm run site:serve   # serve dist/ at http://127.0.0.1:8080/ (PORT to change)
 ```
+
+The build runs offline after installation. Publish the contents of `dist/` at any static HTTP path, including a GitHub Pages project directory. Rebuild after source changes.
 
 Opening `dist/index.html` straight from disk doesn't work: browsers block loading the catalog over `file://`.
 
@@ -102,3 +104,14 @@ MIT, see [LICENSE](LICENSE). The theme data is derived from Oh My Zsh (MIT, © R
 - [ ] human verification:
     - [ ] filter dark- and light-friendly themes and judge if contrast assesment method was correct
 > 🤖: ⚠️ Watch out: **xterm's default blue is very dark on black**, so many themes may come out not dark-friendly. Switching the reference palette is a one-line change once we see the results.
+
+## Browser tests
+
+After `npm ci`, install the Chromium headless shell once per Playwright version.
+The suite starts its own server on port 4173 and tests the built site under a nested path.
+
+```sh
+npx playwright install --only-shell chromium
+npm run site:build
+npm run test:e2e
+```

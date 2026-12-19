@@ -59,14 +59,14 @@ test("light variant is independent of readability", () => {
 test("selected filters start neutral and only answers survive sharing", () => {
   const panel = filterPanel("?show=user,time,bogus&hide=time");
   assert.deepEqual([...panel.selected], ["user"]);
-  panel.selected.add("time");
+  panel.add("time");
   assert.equal(serializeFilters(panel.modes, "?x=1"), "?x=1&show=user");
   panel.modes.time = "show";
   assert.equal(serializeFilters(panel.modes, ""), "?show=user,time");
   panel.modes.time = "hide";
   assert.equal(serializeFilters(panel.modes, ""), "?show=user&hide=time");
   panel.remove("time");
-  panel.selected.add("time");
+  panel.add("time");
   assert.equal(panel.modes.time, "any");
   panel.reset();
   assert.equal(panel.selected.size, 0);
