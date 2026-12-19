@@ -20,11 +20,18 @@
     "site:build": "node scripts/site-build.ts",
     "site:serve": "node scripts/site-serve.ts",
     "palette-report": "node scripts/palette-report.ts",
-    "typecheck": "tsc && tsc -p site --noEmit",
+    "typecheck": "tsc && svelte-check --tsconfig ./site/tsconfig.json",
+    "test:e2e": "playwright test",
     "test": "node --test \"scripts/**/*.test.ts\" \"site/**/*.test.ts\""
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@sveltejs/ts-content-mapper": "0.2.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@types/node": "26.6.12",
-    "typescript": "7.0.2"
+    "svelte": "5.62.0",
+    "svelte-check": "4.8.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
   }
 }

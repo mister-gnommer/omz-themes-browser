@@ -91,17 +91,21 @@ export function filterPanel(search: string) {
   const modes = parseFilters(search);
   const selected = new Set(FACT_KEYS.filter(key => modes[key] !== "any"));
 
-  function remove(key: string): void {
-    selected.delete(key);
-    modes[key] = "any";
-  }
-
   return {
     modes,
     selected,
-    remove,
+    add(key: string) {
+      this.selected = new Set(this.selected).add(key);
+    },
+    remove(key: string) {
+      const remaining = new Set(this.selected);
+      remaining.delete(key);
+      this.selected = remaining;
+      this.modes[key] = "any";
+    },
     reset() {
-      selected.forEach(remove);
+      this.selected = new Set<string>();
+      this.modes = emptyFilters();
     },
   };
 }

@@ -10,5 +10,5 @@
     "noUncheckedIndexedAccess": true,
     "types": ["node"]
   },
-  "include": ["scripts", "site/src/**/*.test.ts"]
+  "include": ["e2e", "playwright.config.ts", "scripts", "site/src/**/*.test.ts"]
 }
