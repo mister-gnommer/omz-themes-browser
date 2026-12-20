@@ -40,6 +40,18 @@ press Escape to return. **Details** lists the theme's features and setup line.
 **Copy** copies just the `ZSH_THEME` line for `.zshrc`, even when previewing
 a configured variant. If clipboard access fails, copy the displayed line manually.
 
+## Deploy to GitHub Pages
+
+In the repository's **Settings → Pages → Build and deployment**, set **Source**
+to **GitHub Actions**. The project URL is
+<https://mister-gnommer.github.io/omz-themes-browser/>.
+
+Every push to `main` runs CI and publishes the same `dist/` directory that
+passed the browser tests. Pull requests run checks only.
+
+To redeploy without a new commit, open **Actions → ci → Run workflow**, select
+`main` and click **Run workflow**. Manual runs on other branches only run checks.
+
 ## Setup
 
 Requires Node ≥ 24 (see `.nvmrc`).

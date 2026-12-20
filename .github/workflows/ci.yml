@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# Serialize main builds as well as deployments so a slow build cannot publish last.
+concurrency:
+  group: ci-${{ github.ref == 'refs/heads/main' && 'pages' || github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -28,3 +34,22 @@ jobs:
       - run: npm run lint-facts
       - run: npm run build -- --check
       - run: npm run previews -- --check
+      - name: Upload the tested site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
